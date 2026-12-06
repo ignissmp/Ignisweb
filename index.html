@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNIS SMP — BY VD CORPORATION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #07060a;
+            color: #f4f4f6;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(249, 115, 22, 0.22), transparent 40%),
+                radial-gradient(circle at 88% 14%, rgba(220, 38, 38, 0.18), transparent 44%),
+                radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.14), transparent 50%);
+        }
+        .font-royal { font-family: 'Cinzel Decorative', serif; }
+        .font-epic { font-family: 'Cinzel', serif; }
+        .font-code { font-family: 'JetBrains Mono', monospace; }
+
+        .molten-title {
+            background: linear-gradient(180deg, #fffbeb 0%, #fde047 28%, #f97316 68%, #b91c1c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 6px 24px rgba(249, 115, 22, 0.35));
+        }
+        .gold-shimmer {
+            background: linear-gradient(90deg, #fde68a, #f59e0b, #fef08a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .obsidian-panel {
+            background: linear-gradient(145deg, rgba(22, 19, 30, 0.96), rgba(10, 9, 15, 0.99));
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+        }
+        .obsidian-card {
+            background: rgba(18, 16, 25, 0.92);
+            border: 1px solid rgba(249, 115, 22, 0.24);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .obsidian-card:hover {
+            border-color: rgba(251, 191, 36, 0.65);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(249, 115, 22, 0.18);
+        }
+        .nav-pill-active {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #dc2626 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 20px rgba(234, 88, 12, 0.5);
+        }
+        .mc-table-box {
+            background: #2b2735;
+            border: 3px solid #524b63;
+            box-shadow: inset 0 0 0 2px #16131d;
+        }
+        .mc-slot {
+            background: #17141f;
+            border-top: 3px solid #0b0910;
+            border-left: 3px solid #0b0910;
+            border-right: 3px solid #3f394f;
+            border-bottom: 3px solid #3f394f;
+            transition: all 0.15s ease;
+        }
+        .mc-slot:hover {
+            background: #262133;
+            border-color: #fbbf24;
+        }
+        .mc-item-chip {
+            background: #1a1724;
+            border: 1px solid rgba(251, 191, 36, 0.22);
+        }
+        .mc-item-chip.selected-item {
+            background: rgba(245, 158, 11, 0.28);
+            border-color: #fbbf24;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+        }
+        button, [data-action], [data-tab] {
+            cursor: pointer !important;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-orange-500 selection:text-white">
+
+    <div id="toast" class="fixed bottom-6 right-6 z-[100] hidden max-w-sm px-5 py-3.5 rounded-2xl font-bold text-xs tracking-wide shadow-2xl border backdrop-blur-md"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="relative z-30 bg-gradient-to-r from-amber-600/20 via-orange-600/25 to-red-600/20 border-b border-amber-500/25 py-2 px-4 text-center flex flex-wrap items-center justify-center gap-3">
+        <p id="announcementText" class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-amber-200"></p>
+        <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-zinc-800 text-amber-300 border border-amber-400/30">⏳ Connecting...</span>
+    </div>
+
+    <!-- Main Navbar -->
+    <header class="sticky top-0 z-40 bg-[#07060a]/95 backdrop-blur-xl border-b border-amber-500/20">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-tab="home" class="flex items-center gap-3 text-left bg-transparent border-0 p-0 active:scale-95 transition">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-600 to-red-700 flex items-center justify-center text-xl shadow-lg pointer-events-none">🔥</div>
+                <div class="pointer-events-none">
+                    <span class="font-royal font-black text-xl sm:text-2xl tracking-wider molten-title block leading-none">IGNIS SMP</span>
+                    <span class="text-[10px] font-extrabold tracking-[0.28em] text-amber-400/85 uppercase block mt-0.5">By VD Corporation</span>
+                </div>
+            </button>
+
+            <nav class="flex flex-wrap items-center gap-1 bg-zinc-900/95 p-1.5 rounded-2xl border border-white/10">
+                <button type="button" id="nav-home" data-tab="home" class="tab-btn nav-pill-active px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition active:scale-95">🏛️ Sanctuary</button>
+                <button type="button" id="nav-features" data-tab="features" class="tab-btn text-zinc-300 hover:text-white px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition active:scale-95">⚔️ Armory & Recipes</button>
+                <button type="button" id="nav-bosses" data-tab="bosses" class="tab-btn text-zinc-300 hover:text-white px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition active:scale-95">🐉 Bosses & Events</button>
+                <button type="button" id="nav-whitelist" data-tab="whitelist" class="tab-btn text-zinc-300 hover:text-white px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition active:scale-95">📜 Whitelist</button>
+                <button type="button" id="nav-details" data-tab="details" class="tab-btn text-zinc-300 hover:text-white px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition active:scale-95">👑 VD Corp</button>
+                <button type="button" id="nav-dashboard" data-tab="dashboard" class="tab-btn hidden text-amber-300 hover:text-white px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition active:scale-95">⚡ My Portal</button>
+            </nav>
+
+            <button type="button" data-action="open-auth" id="portalAuthBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-black text-xs font-black uppercase tracking-wider shadow-lg transition active:scale-95">
+                🔐 Sign In / Register
+            </button>
+        </div>
+    </header><!-- Main Container -->
+    <main class="relative z-10 max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 flex-1">
+
+        <!-- TAB 1: SANCTUARY -->
+        <section id="tab-home" class="tab-section space-y-12">
+            <div class="obsidian-panel rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
+                <span id="heroBadge" class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-[0.22em] uppercase mb-5"></span>
+                <h1 class="font-royal text-5xl sm:text-7xl md:text-8xl font-black tracking-wide molten-title leading-tight mb-3">IGNIS SMP</h1>
+                <p class="font-epic text-sm sm:text-base font-extrabold tracking-[0.35em] gold-shimmer uppercase mb-6">— CRAFTED BY VD CORPORATION —</p>
+                <p id="heroDesc" class="max-w-2xl mx-auto text-zinc-300 text-sm sm:text-base font-medium leading-relaxed mb-8"></p>
+
+                <div class="max-w-lg mx-auto bg-black/80 border border-amber-500/45 rounded-2xl p-2.5 flex items-center justify-between shadow-2xl mb-8">
+                    <div class="px-4 text-left">
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-amber-400/80 font-extrabold">Official Realm Address</span>
+                        <span id="displayServerIp" class="font-code font-extrabold text-white text-base sm:text-lg tracking-wide"></span>
+                    </div>
+                    <button type="button" data-action="copy-ip" class="bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 hover:brightness-110 text-white font-extrabold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+                        📋 Copy IP
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button type="button" data-action="open-signup" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-[0.15em] shadow-xl transition active:scale-95">
+                        ✨ Create Citizen Account
+                    </button>
+                    <button type="button" data-tab="features" class="px-7 py-3.5 rounded-xl bg-orange-600/20 hover:bg-orange-600/35 text-amber-300 font-extrabold text-xs uppercase tracking-[0.15em] border border-amber-400/40 transition active:scale-95">
+                        ⚒️ Custom Weapons & Recipes
+                    </button>
+                    <button type="button" data-tab="whitelist" class="px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-extrabold text-xs uppercase tracking-[0.15em] border border-white/15 transition active:scale-95">
+                        📜 Apply Whitelist Pass
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-5">
+                <div class="text-center">
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-amber-400">Discover The World</span>
+                    <h2 id="territoriesHeading" class="font-royal text-2xl sm:text-3xl font-black text-white mt-1"></h2>
+                </div>
+                <div id="homeTerritoriesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="obsidian-panel p-7 rounded-3xl space-y-5">
+                    <div>
+                        <span id="stepsSubHeading" class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400"></span>
+                        <h3 id="stepsHeading" class="font-epic text-xl font-black text-white mt-1"></h3>
+                    </div>
+                    <div id="homeStepsList" class="space-y-3.5"></div>
+                </div>
+
+                <div class="obsidian-panel p-7 rounded-3xl space-y-5">
+                    <div>
+                        <span id="rulesSubHeading" class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-red-400"></span>
+                        <h3 id="rulesHeading" class="font-epic text-xl font-black text-white mt-1"></h3>
+                    </div>
+                    <ul id="homeRulesList" class="space-y-3 text-xs sm:text-sm text-zinc-300"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ARMORY & RECIPES -->
+        <section id="tab-features" class="tab-section hidden space-y-6">
+            <div class="obsidian-panel p-7 rounded-3xl flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Custom Forge, Coords & 3×3 Recipes</span>
+                    <h2 id="armoryHeading" class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1"></h2>
+                    <p id="armorySubtext" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
+                </div>
+                <div id="armoryOwnerShortcut"></div>
+            </div>
+            <div id="weaponsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- TAB 3: BOSSES & EVENTS -->
+        <section id="tab-bosses" class="tab-section hidden space-y-8">
+            <div class="obsidian-panel p-7 sm:p-10 rounded-[2rem] flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-red-400">World Raids & Realm Events</span>
+                    <h2 id="bossesHeading" class="font-royal text-3xl sm:text-5xl font-black molten-title mt-1"></h2>
+                    <p id="bossesSubtext" class="max-w-2xl text-xs sm:text-sm text-zinc-400 mt-2"></p>
+                </div>
+                <div id="bossesOwnerShortcut"></div>
+            </div>
+            <div id="bossesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- TAB 4: WHITELIST -->
+        <section id="tab-whitelist" class="tab-section hidden max-w-2xl mx-auto">
+            <div class="obsidian-panel p-7 sm:p-10 rounded-[2rem]">
+                <div class="text-center mb-7">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Citizen Entry Gate</span>
+                    <h2 id="whitelistHeading" class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1"></h2>
+                    <p id="whitelistSubtext" class="text-xs sm:text-sm text-zinc-400 mt-2"></p>
+                </div>
+
+                <form id="whitelistForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Minecraft Username (IGN) *</label>
+                            <input type="text" id="wlIgn" required placeholder="e.g. IgnisWarrior" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Account Edition *</label>
+                            <select id="wlType" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                                <option value="Cracked / TLauncher">Cracked / TLauncher</option>
+                                <option value="Premium Java">Premium Java (Official)</option>
+                                <option value="Bedrock / Pocket Edition">Bedrock / PE (Mobile)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Discord Username *</label>
+                            <input type="text" id="wlDiscord" required placeholder="e.g. warrior_xd" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Genuine Email Address *</label>
+                            <input type="email" id="wlEmail" required placeholder="yourname@gmail.com" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Combat / Play Style *</label>
+                            <select id="wlStyle" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                                <option value="PvP Champion">⚔️ PvP Champion</option>
+                                <option value="Architect / Builder">🏰 Architect / Builder</option>
+                                <option value="Redstone Engineer">⚙️ Redstone Engineer</option>
+                                <option value="Explorer & Merchant">🧭 Explorer & Merchant</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Squad Preference *</label>
+                            <select id="wlClan" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                                <option value="Solo Adventurer">🐺 Solo Adventurer</option>
+                                <option value="Looking To Join Clan">🛡️ Looking To Join Clan</option>
+                                <option value="Founding My Own Clan">👑 Founding My Own Clan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Your Story & Why You Want to Join *</label>
+                        <textarea id="wlReason" required rows="3" placeholder="Tell VD Corporation what makes you worthy of IGNIS SMP..." class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="wlSubmitBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl transition active:scale-95">
+                        🔥 Submit Whitelist Application
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 5: VD CORP DETAILS & FAQ -->
+        <section id="tab-details" class="tab-section hidden max-w-4xl mx-auto space-y-8">
+            <div class="obsidian-panel p-7 sm:p-10 rounded-[2rem] space-y-7">
+                <div class="border-b border-white/10 pb-6 text-center sm:text-left">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Official Founders & Community</span>
+                    <h2 class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1">VD CORPORATION</h2>
+                    <p id="vdCorpBio" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="obsidian-card p-5 rounded-2xl">
+                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Official Contact Mail</span>
+                        <div class="flex items-center justify-between gap-2 mt-2">
+                            <span id="displayContactEmail" class="font-code text-xs sm:text-sm font-bold text-white break-all"></span>
+                            <button type="button" data-action="copy-email" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-xs font-bold shrink-0 active:scale-95">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="obsidian-card p-5 rounded-2xl">
+                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Official Discord Hub</span>
+                        <div id="discordDisplayBox" class="mt-2"></div>
+                    </div>
+
+                    <div class="obsidian-card p-5 rounded-2xl sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Realm Address</span>
+                            <p id="detailsServerIp" class="font-code text-base font-extrabold text-orange-300 mt-1"></p>
+                        </div>
+                        <button type="button" data-action="copy-ip" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider active:scale-95">
+                            📋 Copy IP
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="obsidian-panel p-7 sm:p-9 rounded-[2rem] space-y-5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400">Citizen Guide</span>
+                    <h3 id="faqHeading" class="font-epic text-xl font-black text-white mt-1"></h3>
+                </div>
+                <div id="faqDisplayGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
+            </div>
+        </section>
+
+        <!-- TAB 6: UNIFIED PORTAL -->
+        <section id="tab-dashboard" class="tab-section hidden space-y-6">
+            <div id="ownerDashboard" class="hidden space-y-6">
+                <div class="obsidian-panel p-6 sm:p-8 rounded-3xl flex flex-wrap items-center justify-between gap-4 border-amber-400/50">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Verified Owner • darjivraj3414@gmail.com</span>
+                        <h2 class="font-royal text-2xl sm:text-3xl font-black molten-title mt-1">VD CORP MASTER COMMAND STUDIO</h2>
+                        <p class="text-xs text-zinc-400 mt-1">Sabhi changes cloud par live save honge aur har player ko real-time dikhenge.</p>
+                    </div>
+                    <button type="button" data-action="logout" class="px-4 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-extrabold uppercase active:scale-95">
+                        🚪 Sign Out
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap gap-2 bg-zinc-900/95 p-2 rounded-2xl border border-white/10">
+                    <button type="button" data-owner-sub="weapons" class="owner-sub-btn nav-pill-active px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">⚔️ Weapons & 3×3 Forge</button>
+                    <button type="button" data-owner-sub="events" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">🐉 Bosses & Events</button>
+                    <button type="button" data-owner-sub="content" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">📝 Edit Rules, Steps & All Text</button>
+                    <button type="button" data-owner-sub="citizens" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">📜 Whitelist & Citizens</button>
+                </div>
+
+                <!-- SUB-TAB A: WEAPONS -->
+                <div id="owner-sub-weapons" class="owner-sub-panel space-y-6">
+                    <div class="obsidian-panel p-6 sm:p-8 rounded-3xl space-y-6 border-orange-500/40">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-orange-400">Complete Minecraft Item Forge</span>
+                                <h3 id="weaponBuilderHeading" class="font-epic font-black text-xl sm:text-2xl text-white mt-0.5">⚔️ FORGE OR EDIT CUSTOM WEAPON</h3>
+                            </div>
+                            <button type="button" id="cancelEditWeaponBtn" data-action="cancel-edit-weapon" class="hidden px-3.5 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-amber-300 border border-amber-400/30">✕ Cancel Edit</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Weapon Name *</label>
+                                        <input type="text" id="wpName" placeholder="e.g. Hellfire Katana" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Rarity Tier *</label>
+                                        <select id="wpRarity" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                            <option value="Mythic">🔥 Mythic</option>
+                                            <option value="Legendary">👑 Legendary</option>
+                                            <option value="Epic">⚡ Epic</option>
+                                            <option value="Relic">💎 Relic</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Special Ability / Power *</label>
+                                        <input type="text" id="wpAbility" placeholder="e.g. Meteor Slash (+18 DMG)" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Crafting Location & Coords *</label>
+                                        <input type="text" id="wpCoords" placeholder="e.g. Lava Forge • X: -420, Y: 72, Z: 890" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm font-code text-white outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="bg-black/50 border border-white/10 p-4 rounded-2xl space-y-2.5">
+                                    <label class="block text-[11px] font-bold uppercase text-amber-300">Weapon Photo (Upload Image OR Paste URL)</label>
+                                    <input type="file" id="wpPhotoFile" accept="image/*" class="text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-amber-500 file:text-black">
+                                    <input type="url" id="wpPhotoUrl" placeholder="Or paste image link (https://...)" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+                                    <div id="wpPhotoPreviewBox" class="hidden pt-1 flex items-center gap-3">
+                                        <img id="wpPhotoPreviewImg" src="" alt="Preview" class="w-14 h-14 rounded-xl object-cover border border-amber-400/50">
+                                        <button type="button" data-action="clear-wp-photo" class="text-xs text-red-400 font-bold hover:underline">Remove Photo</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Weapon Lore / Description *</label>
+                                    <textarea id="wpDesc" rows="2" placeholder="Describe the weapon's powers and lore..." class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="bg-black/55 border border-amber-500/30 p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🧱 3×3 Minecraft Crafting Table</span>
+                                    <button type="button" data-action="clear-crafting" class="text-[11px] font-bold text-red-400 hover:underline">Clear Grid</button>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-center gap-4 py-1">
+                                    <div id="builderCraftingGrid" class="mc-table-box p-2 rounded-xl grid grid-cols-3 gap-1.5"></div>
+                                    <div class="text-2xl font-black text-amber-400">➔</div>
+                                    <div class="mc-table-box p-2 rounded-xl text-center">
+                                        <div id="recipeOutputPreview" class="mc-slot w-16 h-16 rounded-lg flex flex-col items-center justify-center p-1"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div class="flex gap-2">
+                                        <input type="text" id="mcItemSearch" placeholder="🔍 Search any Minecraft item..." class="flex-1 bg-black/80 border border-zinc-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                        <select id="mcCategoryFilter" class="bg-black/80 border border-zinc-700 rounded-xl px-2.5 py-2 text-xs text-amber-300 font-bold outline-none">
+                                            <option value="ALL">All Items (115+)</option>
+                                            <option value="Ores & Ingots">💎 Ores & Ingots</option>
+                                            <option value="Weapons & Armor">⚔️ Weapons & Armor</option>
+                                            <option value="Nether & End">🔥 Nether & End</option>
+                                            <option value="Blocks & Redstone">🧱 Blocks & Redstone</option>
+                                            <option value="Potions, Food & Misc">🧪 Potions & Misc</option>
+                                        </select>
+                                    </div>
+                                    <div id="mcItemsPalette" class="max-h-44 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5 pr-1"></div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                                    <button type="button" data-action="lock-recipe" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider active:scale-95">
+                                        🔒 Create Recipe
+                                    </button>
+                                    <span id="recipeLockStatus" class="text-[11px] font-bold text-zinc-400">Select items & click slots</span>
+                                    <button type="button" id="publishWeaponBtn" data-action="publish-weapon" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-black font-black text-xs uppercase tracking-wider shadow-lg active:scale-95">
+                                        🚀 Publish Weapon
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                        <h3 class="font-epic font-black text-lg text-white">🗡️ Manage Armory Weapons (<span id="manageWpCount">0</span>)</h3>
+                        <div id="ownerWeaponsManageList" class="space-y-3"></div>
+                    </div>
+                </div><!-- SUB-TAB B: EVENTS -->
+                <div id="owner-sub-events" class="owner-sub-panel hidden space-y-6">
+                    <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                        <h3 class="font-epic font-black text-lg text-red-400">🐉 Add New Boss Raid or Realm Event</h3>
+                        <form id="addBossEventForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <input type="text" id="evTitle" required placeholder="Boss / Event Name" class="bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                            <select id="evTag" class="bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                                <option value="World Boss">🐉 World Boss</option>
+                                <option value="Guardian Raid">🗿 Guardian Raid</option>
+                                <option value="Clan War">🏆 Clan War</option>
+                                <option value="Special Event">🔥 Special Event</option>
+                            </select>
+                            <input type="text" id="evZone" required placeholder="Zone / Coords" class="bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-code text-white outline-none">
+                            <button type="submit" class="bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-wider rounded-xl py-2.5 px-4 active:scale-95">+ Publish Event</button>
+                            <input type="text" id="evDesc" required placeholder="Boss drops, timing, and rewards..." class="sm:col-span-4 bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                        </form>
+                    </div>
+                    <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-3">
+                        <h3 class="font-epic font-black text-lg text-white">📋 Active Bosses & Events</h3>
+                        <div id="ownerEventsManageList" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB C: EDIT ALL SITE CONTENT -->
+                <div id="owner-sub-content" class="owner-sub-panel hidden space-y-6">
+                    <form id="fullSiteContentForm" class="space-y-6">
+                        <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-epic font-black text-lg text-amber-300">⚙️ IP, Discord, Announcement & Hero Text</h3>
+                                <button type="button" data-action="reset-default-content" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-amber-300 border border-amber-400/30">↺ Reset Default Text</button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Realm Server IP</label><input type="text" id="editServerIp" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-code text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Public Contact Email</label><input type="email" id="editContactEmail" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Discord Invite Link (Optional)</label><input type="url" id="editDiscordLink" placeholder="https://discord.gg/..." class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Season Badge Text</label><input type="text" id="editHeroBadge" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Top Announcement Banner</label><input type="text" id="editAnnouncement" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Home Hero Intro Paragraph</label><textarea id="editHeroDesc" rows="2" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2 text-sm text-white outline-none"></textarea></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">VD Corporation Bio</label><textarea id="editVdBio" rows="2" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2 text-sm text-white outline-none"></textarea></div>
+                            </div>
+                        </div>
+
+                        <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                            <h3 class="font-epic font-black text-lg text-emerald-300">🚪 Edit "How To Enter The Realm" Section</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Section Small Tag</label><input type="text" id="editStepsSubHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Section Main Heading</label><input type="text" id="editStepsHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Steps List (Format: Step Title | Step Description — 1 step per line)</label><textarea id="editStepsText" rows="5" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea></div>
+                            </div>
+                        </div>
+
+                        <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                            <h3 class="font-epic font-black text-lg text-red-400">⚖️ Edit Server Rules & Laws</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Rules Small Tag</label><input type="text" id="editRulesSubHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Rules Main Heading</label><input type="text" id="editRulesHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">All Rules (One Rule Per Line)</label><textarea id="editRulesText" rows="6" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea></div>
+                            </div>
+                        </div>
+
+                        <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                            <h3 class="font-epic font-black text-lg text-amber-300">🌋 Edit Territories, Tab Headings & FAQ</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Territories Section Heading</label><input type="text" id="editTerritoriesHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Armory Page Heading</label><input type="text" id="editArmoryHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Bosses & Events Heading</label><input type="text" id="editBossesHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Whitelist Page Heading</label><input type="text" id="editWhitelistHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Territories Cards (Format: Title | Badge | Description — 1 per line)</label><textarea id="editTerritoriesText" rows="4" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea></div>
+                                <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">FAQ Items (Format: Question | Answer — 1 per line)</label><textarea id="editFaqText" rows="4" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea></div>
+                            </div>
+                            <div class="flex justify-end pt-2">
+                                <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider shadow-lg active:scale-95">💾 Save All Changes Live To Cloud</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SUB-TAB D: WHITELIST & CITIZENS -->
+                <div id="owner-sub-citizens" class="owner-sub-panel hidden space-y-6">
+                    <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-5">
+                        <div>
+                            <h3 class="font-epic font-black text-lg text-white mb-3">📜 Live Citizen Whitelist Applications (<span id="wlCount">0</span>)</h3>
+                            <div id="adminWhitelistList" class="space-y-3"></div>
+                        </div>
+                        <div class="border-t border-white/10 pt-5">
+                            <h3 class="font-epic font-black text-lg text-amber-300 mb-3">👥 Live Verified Citizen Accounts (<span id="citCount">0</span>)</h3>
+                            <div id="adminCitizensList" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CITIZEN VIEW -->
+            <div id="customerDashboard" class="hidden max-w-2xl mx-auto">
+                <div class="obsidian-panel p-7 sm:p-9 rounded-[2rem] space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-400">✔ Verified Citizen Profile</span>
+                            <h2 id="custNameTitle" class="font-epic text-xl sm:text-2xl font-black text-white mt-0.5">Citizen</h2>
+                            <p id="custEmailTitle" class="text-xs text-zinc-400">player@gmail.com</p>
+                        </div>
+                        <button type="button" data-action="logout" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-300 active:scale-95">🚪 Sign Out</button>
+                    </div>
+                    <div id="customerProfileDetails"></div>
+                    <div id="customerStatusCard"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+        © 2026 <span class="font-epic font-bold text-amber-400">IGNIS SMP</span> — Crafted by <span class="text-white font-bold">VD CORPORATION</span>
+    </footer>
+
+    <!-- SIGN IN & REGISTER MODAL -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="obsidian-panel max-w-md w-full p-6 sm:p-7 rounded-3xl space-y-5 relative my-8">
+            <button type="button" data-action="close-auth" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400">IGNIS SMP Cloud Gateway</span>
+                <h3 class="font-royal text-2xl font-black molten-title mt-1">CITIZEN & OWNER PORTAL</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 bg-black/70 p-1.5 rounded-2xl border border-white/10">
+                <button type="button" id="authTabSignIn" data-action="switch-auth-signin" class="nav-pill-active py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition">🔑 Sign In</button>
+                <button type="button" id="authTabSignUp" data-action="switch-auth-signup" class="text-zinc-300 hover:text-white py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition">✨ Create Account</button>
+            </div>
+            <form id="portalLoginForm" class="space-y-4">
+                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Registered Email Address *</label><input type="email" id="loginEmail" required placeholder="name@gmail.com" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none"></div>
+                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Password *</label><input type="password" id="loginPass" required placeholder="Enter your password" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none"></div>
+                <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg active:scale-95">Sign In To Portal</button>
+            </form>
+            <form id="citizenSignUpForm" class="hidden space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Your Name *</label><input type="text" id="regName" required minlength="2" placeholder="e.g. Rohan" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
+                    <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Minecraft IGN *</label><input type="text" id="regIgn" required minlength="3" maxlength="16" placeholder="e.g. RohanPvP" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Account Type *</label><select id="regType" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"><option value="Cracked / TLauncher">Cracked / TLauncher</option><option value="Premium Java">Premium Java</option><option value="Bedrock / PE">Bedrock / PE</option></select></div>
+                    <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Discord Username *</label><input type="text" id="regDiscord" required minlength="2" placeholder="e.g. rohan_xd" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
+                </div>
+                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Genuine Email Address (Auto-Checked) *</label><input type="email" id="regEmail" required placeholder="yourname@gmail.com" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
+                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Create Password (Min 6 chars) *</label><input type="password" id="regPass" required minlength="6" placeholder="Min 6 characters" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
+                <button type="submit" id="createAccBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-[0.2em] shadow-lg active:scale-95">✨ Verify & Create Citizen Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDb2Vh1JFLYNDLXwwuYa9lj0HOQWCzbtnE",
+            authDomain: "ignis-smp.firebaseapp.com",
+            projectId: "ignis-smp",
+            storageBucket: "ignis-smp.firebasestorage.app",
+            messagingSenderId: "731655915123",
+            appId: "1:731655915123:web:30ff524aaa66c9f360cc06"
+        };
+
+        const OWNER_EMAIL = "darjivraj3414@gmail.com";
+        const OWNER_PASS = "Vraj_3@ignis";
+
+        const RAW_ITEMS = [
+            ["netherite_ingot","Netherite Ingot","Ores & Ingots","⬛"],["netherite_scrap","Netherite Scrap","Ores & Ingots","🟫"],["ancient_debris","Ancient Debris","Ores & Ingots","🧱"],
+            ["diamond","Diamond","Ores & Ingots","💎"],["diamond_block","Block of Diamond","Ores & Ingots","🔷"],["emerald","Emerald","Ores & Ingots","🟢"],
+            ["emerald_block","Block of Emerald","Ores & Ingots","🟩"],["gold_ingot","Gold Ingot","Ores & Ingots","🪙"],["gold_block","Block of Gold","Ores & Ingots","🟨"],
+            ["raw_gold","Raw Gold","Ores & Ingots","🟡"],["iron_ingot","Iron Ingot","Ores & Ingots","⬜"],["iron_block","Block of Iron","Ores & Ingots","🔲"],
+            ["copper_ingot","Copper Ingot","Ores & Ingots","🟧"],["lapis_lazuli","Lapis Lazuli","Ores & Ingots","🔵"],["amethyst_shard","Amethyst Shard","Ores & Ingots","👾"],
+            ["quartz","Nether Quartz","Ores & Ingots","🤍"],["coal","Coal","Ores & Ingots","⚫"],["charcoal","Charcoal","Ores & Ingots","🖤"],
+            ["netherite_block","Block of Netherite","Ores & Ingots","⬛"],["heavy_core","Heavy Core","Ores & Ingots","⚙️"],
+            ["netherite_sword","Netherite Sword","Weapons & Armor","🗡️"],["diamond_sword","Diamond Sword","Weapons & Armor","⚔️"],["netherite_axe","Netherite Axe","Weapons & Armor","🪓"],
+            ["diamond_axe","Diamond Axe","Weapons & Armor","🪓"],["netherite_pickaxe","Netherite Pickaxe","Weapons & Armor","⛏️"],["mace","Mace","Weapons & Armor","🔨"],
+            ["trident","Trident","Weapons & Armor","🔱"],["bow","Bow","Weapons & Armor","🏹"],["crossbow","Crossbow","Weapons & Armor","🎯"],
+            ["shield","Shield","Weapons & Armor","🛡️"],["elytra","Elytra","Weapons & Armor","🪽"],["totem","Totem of Undying","Weapons & Armor","🗿"],
+            ["netherite_helmet","Netherite Helmet","Weapons & Armor","🪖"],["netherite_chestplate","Netherite Chestplate","Weapons & Armor","🦺"],["netherite_leggings","Netherite Leggings","Weapons & Armor","👖"],
+            ["netherite_boots","Netherite Boots","Weapons & Armor","🥾"],["turtle_shell","Turtle Shell","Weapons & Armor","🐢"],["arrow","Arrow","Weapons & Armor","➶"],
+            ["spectral_arrow","Spectral Arrow","Weapons & Armor","✨"],["smithing_template","Netherite Upgrade","Weapons & Armor","📜"],
+            ["nether_star","Nether Star","Nether & End","🌟"],["blaze_rod","Blaze Rod","Nether & End","🔥"],["blaze_powder","Blaze Powder","Nether & End","🧡"],
+            ["dragon_breath","Dragon's Breath","Nether & End","🐉"],["dragon_egg","Dragon Egg","Nether & End","🥚"],["end_crystal","End Crystal","Nether & End","🔮"],
+            ["ender_pearl","Ender Pearl","Nether & End","🧿"],["ender_eye","Eye of Ender","Nether & End","👁️"],["ghast_tear","Ghast Tear","Nether & End","💧"],
+            ["magma_cream","Magma Cream","Nether & End","🟠"],["fire_charge","Fire Charge","Nether & End","☄️"],["wither_skull","Wither Skeleton Skull","Nether & End","💀"],
+            ["shulker_shell","Shulker Shell","Nether & End","🟪"],["chorus_fruit","Chorus Fruit","Nether & End","🍇"],["nether_wart","Nether Wart","Nether & End","🍒"],
+            ["soul_sand","Soul Sand","Nether & End","🟫"],["crying_obsidian","Crying Obsidian","Nether & End","🟣"],["respawn_anchor","Respawn Anchor","Nether & End","⚓"],
+            ["breeze_rod","Breeze Rod","Nether & End","🌪️"],["wind_charge","Wind Charge","Nether & End","💨"],
+            ["obsidian","Obsidian","Blocks & Redstone","🟪"],["bedrock","Bedrock","Blocks & Redstone","⬛"],["beacon","Beacon","Blocks & Redstone","🔆"],
+            ["conduit","Conduit","Blocks & Redstone","💠"],["tnt","TNT","Blocks & Redstone","🧨"],["redstone","Redstone Dust","Blocks & Redstone","🟥"],
+            ["redstone_block","Block of Redstone","Blocks & Redstone","🛑"],["glowstone_dust","Glowstone Dust","Blocks & Redstone","✨"],["piston","Piston","Blocks & Redstone","🗜️"],
+            ["sticky_piston","Sticky Piston","Blocks & Redstone","🟩"],["observer","Observer","Blocks & Redstone","👀"],["hopper","Hopper","Blocks & Redstone","📥"],
+            ["anvil","Anvil","Blocks & Redstone","🪨"],["enchanting_table","Enchanting Table","Blocks & Redstone","📖"],["ender_chest","Ender Chest","Blocks & Redstone","🧰"],
+            ["cobblestone","Cobblestone","Blocks & Redstone","🪨"],["deepslate","Deepslate","Blocks & Redstone","🌑"],["oak_log","Oak Log","Blocks & Redstone","🪵"],
+            ["oak_planks","Oak Planks","Blocks & Redstone","🟧"],["glass","Glass","Blocks & Redstone","🪟"],["sculk_catalyst","Sculk Catalyst","Blocks & Redstone","🌌"],
+            ["lodestone","Lodestone","Blocks & Redstone","🧭"],
+            ["stick","Stick","Potions, Food & Misc","🥢"],["string","String","Potions, Food & Misc","🧵"],["feather","Feather","Potions, Food & Misc","🪶"],
+            ["gunpowder","Gunpowder","Potions, Food & Misc","💥"],["flint","Flint","Potions, Food & Misc","🪨"],["bone","Bone","Potions, Food & Misc","🦴"],
+            ["slime_ball","Slimeball","Potions, Food & Misc","🟢"],["prismarine_shard","Prismarine Shard","Potions, Food & Misc","🩵"],["prismarine_crystals","Prismarine Crystals","Potions, Food & Misc","💠"],
+            ["heart_of_the_sea","Heart of the Sea","Potions, Food & Misc","💙"],["nautilus_shell","Nautilus Shell","Potions, Food & Misc","🐚"],["echo_shard","Echo Shard","Potions, Food & Misc","🔷"],
+            ["disc_fragment","Disc Fragment","Potions, Food & Misc","💿"],["golden_apple","Golden Apple","Potions, Food & Misc","🍎"],["enchanted_golden_apple","Enchanted Golden Apple","Potions, Food & Misc","🍏"],
+            ["golden_carrot","Golden Carrot","Potions, Food & Misc","🥕"],["honey_bottle","Honey Bottle","Potions, Food & Misc","🍯"],["experience_bottle","Bottle o' Enchanting","Potions, Food & Misc","🧪"],
+            ["lava_bucket","Lava Bucket","Potions, Food & Misc","🪣"],["water_bucket","Water Bucket","Potions, Food & Misc","🌊"],["clock","Clock","Potions, Food & Misc","⏰"],
+            ["compass","Compass","Potions, Food & Misc","🧭"],["recovery_compass","Recovery Compass","Potions, Food & Misc","🧿"],["book","Book","Potions, Food & Misc","📕"],
+            ["enchanted_book","Enchanted Book","Potions, Food & Misc","📘"],["name_tag","Name Tag","Potions, Food & Misc","🏷️"],["saddle","Saddle","Potions, Food & Misc","🐎"],
+            ["phantom_membrane","Phantom Membrane","Potions, Food & Misc","🦇"],["rabbit_foot","Rabbit's Foot","Potions, Food & Misc","🐾"],["spider_eye","Spider Eye","Potions, Food & Misc","🕷️"],
+            ["fermented_spider_eye","Fermented Spider Eye","Potions, Food & Misc","👁️‍🗨️"],["sugar","Sugar","Potions, Food & Misc","⬜"],["leather","Leather","Potions, Food & Misc","🟫"],
+            ["scute","Turtle Scute","Potions, Food & Misc","🛡️"],["trial_key","Ominous Trial Key","Potions, Food & Misc","🗝️"]
+        ];
+        const MC_ITEMS = RAW_ITEMS.map(x => ({ id: x[0], name: x[1], cat: x[2], icon: x[3] }));
+        const getItemById = id => MC_ITEMS.find(it => it.id === id) || null;
+
+        const DISPOSABLE_DOMAINS = ["tempmail.com","10minutemail.com","yopmail.com","guerrillamail.com","mailinator.com","trashmail.com","fakeinbox.com","sharklasers.com","getnada.com","dispostable.com","maildrop.cc","test.com","example.com"];
+        const TYPO_DOMAINS = {"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","yaho.com":"yahoo.com","outlok.com":"outlook.com"};
+
+        async function verifyEmailGenuine(email) {
+            const re = /^[a-zA-Z0-9._%+-]{3,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!re.test(email)) return { ok: false, reason: "Invalid email format!" };
+            const [local, domain] = email.toLowerCase().split("@");
+            if (TYPO_DOMAINS[domain]) return { ok: false, reason: "Did you mean @" + TYPO_DOMAINS[domain] + "?" };
+            if (DISPOSABLE_DOMAINS.includes(domain)) return { ok: false, reason: "Disposable emails are blocked!" };
+            if (/^(.)\1{4,}$/.test(local) || ["asdf","qwerty","12345","fake","test","admin"].includes(local)) return { ok: false, reason: "Please use your real email address!" };
+            try {
+                const res = await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(domain) + "&type=MX", { headers: { "Accept": "application/dns-json" } });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (!data.Answer || data.Answer.length === 0) return { ok: false, reason: "Domain @" + domain + " has no active mail server!" };
+                }
+            } catch (e) {}
+            return { ok: true };
+        }
+
+        const DEFAULT_WEAPONS = [{ id: 101, name: "Ignis Soulblade", rarity: "Mythic", ability: "+18 Molten Cleave & Fire Immunity", coords: "Obsidian Citadel Altar • X: -140, Y: 78, Z: 310", photo: "", desc: "Forged in the volcanic heart of IGNIS SMP. Unleashes a scorching flame wave on critical hits.", recipe: [null,"nether_star",null,"blaze_rod","netherite_ingot","blaze_rod",null,"netherite_sword",null], retired: false }];
+        const DEFAULT_EVENTS = [
+            { id: 201, title: "Pyroclast Wyrm", tag: "World Boss", zone: "Caldera Peak • X: 450, Y: 112, Z: -320", desc: "Awakens inside the volcanic caldera every weekend. Drops Dragon's Breath and Nether Stars." },
+            { id: 202, title: "Obsidian Colossus", tag: "Guardian Raid", zone: "Deep Basalt Vault • X: -610, Y: 28, Z: 740", desc: "Guards the subterranean forge ruins. Drops Netherite Ingots and Echo Shards." },
+            { id: 203, title: "Crown of Ashes", tag: "Clan War", zone: "Ashen Crucible Arena • X: 0, Y: 80, Z: 0", desc: "Bi-weekly faction battle hosted by VD Corporation. Winning clan claims exclusive relic blueprints." }
+        ];
+        const DEFAULT_CONFIG = {
+            serverIp: "ignis-smp.mcsh.gg", contactEmail: "darjivraj3414@gmail.com", discordLink: "",
+            heroBadge: "✦ REALM OF MOLTEN LEGENDS • SEASON I ✦",
+            announcement: "🔥 SEASON 1 GATES ARE OPEN — CREATE YOUR CITIZEN ACCOUNT & EXPLORE CUSTOM CRAFTING RECIPES",
+            heroDesc: "Forge unbreakable alliances across obsidian fortresses, discover secret crafting coordinates, wield custom relic weapons, and conquer legendary realm bosses.",
+            vdBio: "The creative studio and realm architects behind IGNIS SMP.",
+            territoriesHeading: "THREE TERRITORIES OF IGNIS", armoryHeading: "IGNIS CUSTOM ARMORY",
+            armorySubtext: "Inspect active weapons, special abilities, secret crafting coordinates, and exact 3×3 crafting table recipes.",
+            bossesHeading: "MYTHIC BOSSES & EVENTS", bossesSubtext: "Defeat ancient guardians across IGNIS SMP to collect rare forging materials required for custom recipes.",
+            whitelistHeading: "WHITELIST PASS", whitelistSubtext: "Submit your gamer credentials below. Sign in with your Citizen Account anytime to check status.",
+            faqHeading: "FREQUENTLY ASKED QUESTIONS", stepsSubHeading: "Citizen Onboarding", stepsHeading: "HOW TO ENTER THE REALM",
+            steps: [
+                { title: "Create Citizen Account", desc: "Register with a genuine email ID, Minecraft IGN, and secure password." },
+                { title: "Apply For Whitelist Pass", desc: "Submit your playstyle and story in the Whitelist Gate tab for VD Corp approval." },
+                { title: "Study Custom Crafting Recipes", desc: "Check exact 3×3 crafting recipes and secret map coords in the Armory tab." },
+                { title: "Join Realm & Forge Your Legend", desc: "Copy the Realm IP and enter Season 1." }
+            ],
+            rulesSubHeading: "Realm Constitution", rulesHeading: "SACRED LAWS OF IGNIS",
+            rules: [
+                "Zero Unfair Clients: X-Ray, Killaura, auto-clickers, or item duping result in permanent exile.",
+                "Honor In Combat: Combat logging or spawn-trapping new citizens is strictly forbidden.",
+                "Respect Sanctuaries: Do not grief community builds or Citadel crafting altars.",
+                "Authentic Citizens Only: Fake emails or alt-account farming are blocked automatically."
+            ],
+            territories: [
+                { title: "The Obsidian Citadel", tag: "Safe Haven", desc: "The royal capital where citizens trade rare resources, inspect ancient crafting altars, and form official clans." },
+                { title: "The Ember Wastes", tag: "PvP Frontier", desc: "Scorched volcanic badlands hiding secret crafting coordinates where rival factions battle for relic supremacy." },
+                { title: "Ashen Crucible", tag: "Tournament", desc: "Grand colosseum hosted by VD Corporation where champions duel for mythic weapons and realm glory." }
+            ],
+            faqs: [
+                { q: "Can Cracked / TLauncher players join?", a: "Yes! Select Cracked / TLauncher when creating your Citizen Account and applying for Whitelist." },
+                { q: "How do I craft Custom Armory weapons?", a: "Open Armory & Recipes to view the exact 3×3 crafting table pattern and secret map coordinates for each weapon." },
+                { q: "How does email verification work?", a: "Our system performs an instant live mail-server DNS check—no waiting for OTP codes." },
+                { q: "When does the official Discord open?", a: "Our Discord community hub launches within 1–2 days—the invite link will appear right above once live." }
+            ]
+        };
+
+        let state = { ignis_wl: [], ignis_wp: DEFAULT_WEAPONS, ignis_events: DEFAULT_EVENTS, ignis_citizens: [], ignis_cfg: DEFAULT_CONFIG };
+        Object.keys(state).forEach(k => { try { const r = localStorage.getItem(k); if (r) state[k] = JSON.parse(r); } catch (e) {} });
+
+        let db = null, isCloudActive = false;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            isCloudActive = true;
+            document.getElementById("cloudSyncBadge").textContent = "🟢 Live Cloud Synced";
+            document.getElementById("cloudSyncBadge").className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-500/40";
+        } catch (e) {
+            document.getElementById("cloudSyncBadge").textContent = "🟡 Local Preview Mode";
+        }
+
+        const readData = k => state[k];
+        async function writeData(k, val) {
+            state[k] = val;
+            try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+            if (isCloudActive && db) {
+                try { await setDoc(doc(db, "ignis_smp_store", k), { payload: JSON.stringify(val), updatedAt: Date.now() }); }
+                catch (err) { showToast("⚠️ Cloud sync error — check Firestore rules.", true); }
+            }
+        }
+
+        function refreshAllUI() { applySiteConfig(); renderWeapons(); renderBosses(); if (currentUser) renderDashboard(); }
+
+        if (isCloudActive && db) {
+            Object.keys(state).forEach(k => {
+                const docRef = doc(db, "ignis_smp_store", k);
+                onSnapshot(docRef, async snap => {
+                    if (snap.exists() && snap.data().payload) {
+                        state[k] = JSON.parse(snap.data().payload);
+                        try { localStorage.setItem(k, snap.data().payload); } catch (e) {}
+                        refreshAllUI();
+                    } else {
+                        await setDoc(docRef, { payload: JSON.stringify(state[k]), updatedAt: Date.now() });
+                    }
+                });
+            });
+        }
+
+        let currentUser = null, selectedMcItemId = MC_ITEMS[0].id, craftingGridState = Array(9).fill(null), uploadedPhotoBase64 = "", editingWeaponId = null;
+
+        function showToast(msg, isError) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.className = "fixed bottom-6 right-6 z-[100] max-w-sm px-5 py-3.5 rounded-2xl font-bold text-xs tracking-wide shadow-2xl border backdrop-blur-md " + (isError ? "bg-red-950/95 text-red-200 border-red-500/60" : "bg-emerald-950/95 text-emerald-200 border-emerald-500/60");
+            t.classList.remove("hidden");
+            setTimeout(() => t.classList.add("hidden"), 3500);
+        }
+
+        function copyTextSafe(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast("✅ " + label)).catch(() => fallbackCopy(text, label));
+            } else fallbackCopy(text, label);
+        }
+        function fallbackCopy(text, label) {
+            const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+            document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+            showToast("✅ " + label);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+            const target = document.getElementById("tab-" + tabName); if (target) target.classList.remove("hidden");
+            document.querySelectorAll(".tab-btn").forEach(b => { b.classList.remove("nav-pill-active"); b.classList.add("text-zinc-300"); });
+            const activeNav = document.getElementById("nav-" + tabName);
+            if (activeNav) { activeNav.classList.add("nav-pill-active"); activeNav.classList.remove("text-zinc-300"); }
+            if (tabName === "features") renderWeapons();
+            if (tabName === "bosses") renderBosses();
+            if (tabName === "dashboard") renderDashboard();
+        }
+
+        function switchOwnerSubTab(sub) {
+            document.querySelectorAll(".owner-sub-panel").forEach(p => p.classList.add("hidden"));
+            const target = document.getElementById("owner-sub-" + sub); if (target) target.classList.remove("hidden");
+            document.querySelectorAll(".owner-sub-btn").forEach(b => { b.classList.remove("nav-pill-active"); b.classList.add("text-zinc-300"); });
+            const activeBtn = document.querySelector('[data-owner-sub="' + sub + '"]');
+            if (activeBtn) { activeBtn.classList.add("nav-pill-active"); activeBtn.classList.remove("text-zinc-300"); }
+        }
+
+        function setAuthMode(mode) {
+            const sIn = document.getElementById("portalLoginForm"), sUp = document.getElementById("citizenSignUpForm");
+            const tIn = document.getElementById("authTabSignIn"), tUp = document.getElementById("authTabSignUp");
+            if (mode === "signup") {
+                sIn.classList.add("hidden"); sUp.classList.remove("hidden");
+                tUp.classList.add("nav-pill-active"); tUp.classList.remove("text-zinc-300");
+                tIn.classList.remove("nav-pill-active"); tIn.classList.add("text-zinc-300");
+            } else {
+                sUp.classList.add("hidden"); sIn.classList.remove("hidden");
+                tIn.classList.add("nav-pill-active"); tIn.classList.remove("text-zinc-300");
+                tUp.classList.remove("nav-pill-active"); tUp.classList.add("text-zinc-300");
+            }
+        }
+        const openAuthModal = mode => { if (currentUser) { switchTab("dashboard"); return; } setAuthMode(mode || "signin"); document.getElementById("authModal").classList.remove("hidden"); };
+        const closeAuthModal = () => document.getElementById("authModal").classList.add("hidden");
+
+        function applySiteConfig() {
+            const cfg = Object.assign({}, DEFAULT_CONFIG, readData("ignis_cfg"));
+            document.getElementById("heroBadge").textContent = cfg.heroBadge;
+            document.getElementById("heroDesc").textContent = cfg.heroDesc;
+            document.getElementById("displayServerIp").textContent = cfg.serverIp;
+            document.getElementById("detailsServerIp").textContent = cfg.serverIp;
+            document.getElementById("displayContactEmail").textContent = cfg.contactEmail;
+            document.getElementById("announcementText").textContent = cfg.announcement;
+            document.getElementById("vdCorpBio").textContent = cfg.vdBio;
+            document.getElementById("territoriesHeading").textContent = cfg.territoriesHeading;
+            document.getElementById("stepsSubHeading").textContent = cfg.stepsSubHeading;
+            document.getElementById("stepsHeading").textContent = cfg.stepsHeading;
+            document.getElementById("rulesSubHeading").textContent = cfg.rulesSubHeading;
+            document.getElementById("rulesHeading").textContent = cfg.rulesHeading;
+            document.getElementById("armoryHeading").textContent = cfg.armoryHeading;
+            document.getElementById("armorySubtext").textContent = cfg.armorySubtext;
+            document.getElementById("bossesHeading").textContent = cfg.bossesHeading;
+            document.getElementById("bossesSubtext").textContent = cfg.bossesSubtext;
+            document.getElementById("whitelistHeading").textContent = cfg.whitelistHeading;
+            document.getElementById("whitelistSubtext").textContent = cfg.whitelistSubtext;
+            document.getElementById("faqHeading").textContent = cfg.faqHeading;
+
+            const discordBox = document.getElementById("discordDisplayBox");
+            discordBox.innerHTML = (cfg.discordLink && cfg.discordLink.trim() !== "")
+                ? '<a href="' + cfg.discordLink + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">💬 Join Official Discord</a>'
+                : '<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">🚀 Launching Soon (1–2 Days)</span>';
+
+            const icons = ["🌋","⚔️","👑","🏰","🔥","💎"];
+            document.getElementById("homeTerritoriesGrid").innerHTML = (cfg.territories || []).map((t, i) => '<div class="obsidian-card p-7 rounded-3xl space-y-3"><div class="flex items-center justify-between"><span class="text-3xl">' + icons[i % icons.length] + '</span><span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">' + t.tag + '</span></div><h3 class="font-epic font-black text-lg text-amber-200">' + t.title + '</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">' + t.desc + '</p></div>').join("");
+
+            const stepColors = ["bg-amber-500 text-black","bg-orange-500 text-black","bg-red-500 text-white","bg-emerald-500 text-black","bg-indigo-500 text-white"];
+            document.getElementById("homeStepsList").innerHTML = (cfg.steps || []).map((s, idx) => '<div class="flex items-start gap-3.5 bg-black/50 p-3.5 rounded-2xl border border-white/5"><span class="w-7 h-7 rounded-lg ' + stepColors[idx % stepColors.length] + ' font-black text-xs flex items-center justify-center shrink-0">' + (idx + 1 < 10 ? "0" : "") + (idx + 1) + '</span><div><h4 class="font-bold text-sm text-white">' + s.title + '</h4><p class="text-xs text-zinc-400">' + s.desc + '</p></div></div>').join("");
+
+            document.getElementById("homeRulesList").innerHTML = (cfg.rules || []).map(r => '<li class="bg-black/50 p-3.5 rounded-2xl border border-white/5 flex items-center gap-3"><span class="text-amber-400 font-black">✦</span><span>' + r + '</span></li>').join("");
+            document.getElementById("faqDisplayGrid").innerHTML = (cfg.faqs || []).map(f => '<div class="bg-black/50 p-4 rounded-2xl border border-white/5 space-y-1.5"><h4 class="font-bold text-amber-200">' + f.q + '</h4><p class="text-zinc-400 text-xs leading-relaxed">' + f.a + '</p></div>').join("");
+
+            document.getElementById("editServerIp").value = cfg.serverIp;
+            document.getElementById("editContactEmail").value = cfg.contactEmail;
+            document.getElementById("editDiscordLink").value = cfg.discordLink || "";
+            document.getElementById("editHeroBadge").value = cfg.heroBadge;
+            document.getElementById("editAnnouncement").value = cfg.announcement;
+            document.getElementById("editHeroDesc").value = cfg.heroDesc;
+            document.getElementById("editVdBio").value = cfg.vdBio;
+            document.getElementById("editStepsSubHeading").value = cfg.stepsSubHeading;
+            document.getElementById("editStepsHeading").value = cfg.stepsHeading;
+            document.getElementById("editStepsText").value = (cfg.steps || []).map(s => s.title + " | " + s.desc).join("\n");
+            document.getElementById("editRulesSubHeading").value = cfg.rulesSubHeading;
+            document.getElementById("editRulesHeading").value = cfg.rulesHeading;
+            document.getElementById("editRulesText").value = (cfg.rules || []).join("\n");
+            document.getElementById("editTerritoriesHeading").value = cfg.territoriesHeading;
+            document.getElementById("editArmoryHeading").value = cfg.armoryHeading;
+            document.getElementById("editBossesHeading").value = cfg.bossesHeading;
+            document.getElementById("editWhitelistHeading").value = cfg.whitelistHeading;
+            document.getElementById("editTerritoriesText").value = (cfg.territories || []).map(t => t.title + " | " + t.tag + " | " + t.desc).join("\n");
+            document.getElementById("editFaqText").value = (cfg.faqs || []).map(f => f.q + " | " + f.a).join("\n");
+        }
+
+        function renderCraftingBuilder() {
+            const search = (document.getElementById("mcItemSearch").value || "").trim().toLowerCase();
+            const cat = document.getElementById("mcCategoryFilter").value;
+            const filtered = MC_ITEMS.filter(it => (cat === "ALL" || it.cat === cat) && (!search || it.name.toLowerCase().includes(search) || it.id.includes(search)));
+            document.getElementById("mcItemsPalette").innerHTML = filtered.map(it => '<button type="button" data-action="pick-mc-item" data-item="' + it.id + '" class="mc-item-chip ' + (it.id === selectedMcItemId ? "selected-item" : "") + ' px-2 py-1.5 rounded-lg flex items-center gap-1.5 text-left transition"><span class="text-sm shrink-0">' + it.icon + '</span><span class="text-[10px] font-bold text-zinc-200 truncate">' + it.name + '</span></button>').join("");
+            document.getElementById("builderCraftingGrid").innerHTML = craftingGridState.map((slotId, idx) => {
+                const it = slotId ? getItemById(slotId) : null;
+                return '<button type="button" data-action="toggle-craft-slot" data-slot="' + idx + '" title="' + (it ? it.name : 'Empty Slot') + '" class="mc-slot w-14 h-14 sm:w-16 sm:h-16 rounded-lg flex flex-col items-center justify-center p-1">' + (it ? '<span class="text-xl leading-none">' + it.icon + '</span><span class="text-[8px] font-bold text-amber-200 truncate w-full text-center mt-0.5">' + it.name + '</span>' : '<span class="text-zinc-600 text-xs">+</span>') + '</button>';
+            }).join("");
+            const wpNameVal = document.getElementById("wpName").value.trim() || "Result";
+            const photoSrc = uploadedPhotoBase64 || document.getElementById("wpPhotoUrl").value.trim();
+            document.getElementById("recipeOutputPreview").innerHTML = photoSrc ? '<img src="' + photoSrc + '" class="w-11 h-11 rounded object-cover"><span class="text-[8px] font-bold text-amber-300 truncate w-full text-center">' + wpNameVal + '</span>' : '<span class="text-2xl">⚔️</span><span class="text-[8px] font-bold text-amber-300 truncate w-full text-center">' + wpNameVal + '</span>';
+        }
+
+        function resetWeaponBuilder() {
+            editingWeaponId = null;
+            document.getElementById("weaponBuilderHeading").textContent = "⚔️ FORGE OR EDIT CUSTOM WEAPON";
+            document.getElementById("publishWeaponBtn").textContent = "🚀 Publish Weapon";
+            document.getElementById("cancelEditWeaponBtn").classList.add("hidden");
+            ["wpName","wpAbility","wpCoords","wpDesc","wpPhotoUrl","wpPhotoFile"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById("wpPhotoPreviewBox").classList.add("hidden");
+            uploadedPhotoBase64 = ""; craftingGridState = Array(9).fill(null);
+            document.getElementById("recipeLockStatus").textContent = "Select items & click slots";
+            renderCraftingBuilder();
+        }
+
+        document.getElementById("mcItemSearch").addEventListener("input", renderCraftingBuilder);
+        document.getElementById("mcCategoryFilter").addEventListener("change", renderCraftingBuilder);
+        document.getElementById("wpName").addEventListener("input", renderCraftingBuilder);
+        document.getElementById("wpPhotoFile").addEventListener("change", e => {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => { uploadedPhotoBase64 = ev.target.result; document.getElementById("wpPhotoPreviewImg").src = uploadedPhotoBase64; document.getElementById("wpPhotoPreviewBox").classList.remove("hidden"); renderCraftingBuilder(); };
+            reader.readAsDataURL(file);
+        });
+        document.getElementById("wpPhotoUrl").addEventListener("input", function () {
+            const url = this.value.trim();
+            if (url) { uploadedPhotoBase64 = ""; document.getElementById("wpPhotoPreviewImg").src = url; document.getElementById("wpPhotoPreviewBox").classList.remove("hidden"); }
+            renderCraftingBuilder();
+        });
+
+        document.addEventListener("click", async e => {
+            const tabEl = e.target.closest("[data-tab]"); if (tabEl) { e.preventDefault(); switchTab(tabEl.getAttribute("data-tab")); return; }
+            const ownerSubEl = e.target.closest("[data-owner-sub]"); if (ownerSubEl) { switchOwnerSubTab(ownerSubEl.getAttribute("data-owner-sub")); return; }
+            const actionEl = e.target.closest("[data-action]"); if (!actionEl) return;
+            const action = actionEl.getAttribute("data-action");
+
+            if (action === "open-auth") openAuthModal("signin");
+            else if (action === "open-signup") openAuthModal("signup");
+            else if (action === "close-auth") closeAuthModal();
+            else if (action === "switch-auth-signin") setAuthMode("signin");
+            else if (action === "switch-auth-signup") setAuthMode("signup");
+            else if (action === "copy-ip") copyTextSafe(readData("ignis_cfg").serverIp, "Copied Realm IP!");
+            else if (action === "copy-email") copyTextSafe(readData("ignis_cfg").contactEmail, "Copied Email!");
+            else if (action === "logout") { currentUser = null; document.getElementById("nav-dashboard").classList.add("hidden"); document.getElementById("portalAuthBtn").textContent = "🔐 Sign In / Register"; switchTab("home"); showToast("Signed out from portal."); }
+            else if (action === "pick-mc-item") { selectedMcItemId = actionEl.getAttribute("data-item"); renderCraftingBuilder(); }
+            else if (action === "toggle-craft-slot") { const idx = Number(actionEl.getAttribute("data-slot")); craftingGridState[idx] = (craftingGridState[idx] === selectedMcItemId) ? null : selectedMcItemId; renderCraftingBuilder(); }
+            else if (action === "clear-crafting") { craftingGridState = Array(9).fill(null); renderCraftingBuilder(); }
+            else if (action === "clear-wp-photo") { uploadedPhotoBase64 = ""; document.getElementById("wpPhotoUrl").value = ""; document.getElementById("wpPhotoFile").value = ""; document.getElementById("wpPhotoPreviewBox").classList.add("hidden"); renderCraftingBuilder(); }
+            else if (action === "cancel-edit-weapon") resetWeaponBuilder();
+            else if (action === "reset-default-content") { await writeData("ignis_cfg", DEFAULT_CONFIG); applySiteConfig(); showToast("↺ Website texts, rules & steps reset to default."); }
+            else if (action === "lock-recipe") {
+                if (!craftingGridState.some(x => x !== null)) { showToast("⚠️ Place at least 1 item in the 3×3 grid first!", true); return; }
+                document.getElementById("recipeLockStatus").textContent = "✔ Recipe Ready!"; document.getElementById("recipeLockStatus").className = "text-[11px] font-extrabold text-emerald-400"; showToast("🔒 Recipe created! Click Publish Weapon.");
+            } else if (action === "publish-weapon") {
+                if (!currentUser || currentUser.role !== "owner") return;
+                const name = document.getElementById("wpName").value.trim(), rarity = document.getElementById("wpRarity").value, ability = document.getElementById("wpAbility").value.trim(), coords = document.getElementById("wpCoords").value.trim(), desc = document.getElementById("wpDesc").value.trim(), finalPhoto = uploadedPhotoBase64 || document.getElementById("wpPhotoUrl").value.trim();
+                if (!name || !ability || !coords || !desc) { showToast("⚠️ Fill Weapon Name, Ability, Coords, and Description!", true); return; }
+                if (!craftingGridState.some(x => x !== null)) { showToast("⚠️ Place at least 1 item in the 3×3 Crafting Table!", true); return; }
+                let weapons = readData("ignis_wp");
+                if (editingWeaponId) {
+                    weapons = weapons.map(w => w.id === editingWeaponId ? Object.assign({}, w, { name, rarity, ability, coords, photo: finalPhoto, desc, recipe: craftingGridState.slice() }) : w);
+                    showToast("💾 Weapon updated live!");
+                } else {
+                    weapons.unshift({ id: Date.now(), name, rarity, ability, coords, photo: finalPhoto, desc, recipe: craftingGridState.slice(), retired: false });
+                    showToast("🚀 Weapon published live to Armory!");
+                }
+                await writeData("ignis_wp", weapons); resetWeaponBuilder(); renderWeapons(); renderDashboard();
+            } else if (action === "edit-weapon") {
+                const id = Number(actionEl.getAttribute("data-id")), wp = readData("ignis_wp").find(w => w.id === id); if (!wp) return;
+                editingWeaponId = id; switchTab("dashboard"); switchOwnerSubTab("weapons");
+                document.getElementById("weaponBuilderHeading").textContent = "✏️ EDITING: " + wp.name; document.getElementById("publishWeaponBtn").textContent = "💾 Update Weapon"; document.getElementById("cancelEditWeaponBtn").classList.remove("hidden");
+                document.getElementById("wpName").value = wp.name; document.getElementById("wpRarity").value = wp.rarity; document.getElementById("wpAbility").value = wp.ability || ""; document.getElementById("wpCoords").value = wp.coords || ""; document.getElementById("wpDesc").value = wp.desc || "";
+                if (wp.photo) { if (wp.photo.startsWith("data:")) uploadedPhotoBase64 = wp.photo; else document.getElementById("wpPhotoUrl").value = wp.photo; document.getElementById("wpPhotoPreviewImg").src = wp.photo; document.getElementById("wpPhotoPreviewBox").classList.remove("hidden"); }
+                craftingGridState = (wp.recipe || Array(9).fill(null)).slice(); renderCraftingBuilder();
+            } else if (action === "toggle-retire-weapon") {
+                const id = Number(actionEl.getAttribute("data-id"));
+                await writeData("ignis_wp", readData("ignis_wp").map(w => w.id === id ? Object.assign({}, w, { retired: !w.retired }) : w));
+                renderWeapons(); renderDashboard(); showToast("Weapon status updated live!");
+            } else if (action === "del-weapon") {
+                const id = Number(actionEl.getAttribute("data-id"));
+                await writeData("ignis_wp", readData("ignis_wp").filter(w => w.id !== id));
+                renderWeapons(); renderDashboard(); showToast("🗑️ Weapon deleted.");
+            } else if (action === "del-event") {
+                const id = Number(actionEl.getAttribute("data-id"));
+                await writeData("ignis_events", readData("ignis_events").filter(ev => ev.id !== id));
+                renderBosses(); renderDashboard(); showToast("🗑️ Event deleted.");
+            } else if (action === "wl-status") {
+                const id = Number(actionEl.getAttribute("data-id")), status = actionEl.getAttribute("data-status");
+                await writeData("ignis_wl", readData("ignis_wl").map(it => it.id === id ? Object.assign({}, it, { status }) : it));
+                renderDashboard(); showToast("Citizen status updated: " + status);
+            }
+        });
+
+        document.getElementById("citizenSignUpForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            const btn = document.getElementById("createAccBtn"), email = document.getElementById("regEmail").value.trim().toLowerCase(), pass = document.getElementById("regPass").value.trim();
+            if (email === OWNER_EMAIL.toLowerCase()) { showToast("❌ This email belongs to the Owner. Use Sign In.", true); setAuthMode("signin"); return; }
+            if (pass.length < 6) { showToast("❌ Password must be at least 6 characters!", true); return; }
+            btn.disabled = true; btn.textContent = "🔍 Verifying & Syncing...";
+            if (isCloudActive && db) { try { const snap = await getDoc(doc(db, "ignis_smp_store", "ignis_citizens")); if (snap.exists() && snap.data().payload) state.ignis_citizens = JSON.parse(snap.data().payload); } catch (err) {} }
+            const citizens = readData("ignis_citizens");
+            if (citizens.some(c => c.email === email)) { btn.disabled = false; btn.textContent = "✨ Verify & Create Citizen Account"; showToast("⚠️ Account already exists! Please Sign In.", true); setAuthMode("signin"); return; }
+            const check = await verifyEmailGenuine(email);
+            btn.disabled = false; btn.textContent = "✨ Verify & Create Citizen Account";
+            if (!check.ok) { showToast("❌ " + check.reason, true); return; }
+            const newCitizen = { id: Date.now(), name: document.getElementById("regName").value.trim(), ign: document.getElementById("regIgn").value.trim(), type: document.getElementById("regType").value, discord: document.getElementById("regDiscord").value.trim(), email, pass, verified: true };
+            citizens.unshift(newCitizen); await writeData("ignis_citizens", citizens);
+            currentUser = Object.assign({}, newCitizen, { role: "customer" }); e.target.reset(); closeAuthModal();
+            const dashBtn = document.getElementById("nav-dashboard"); dashBtn.classList.remove("hidden"); dashBtn.textContent = "⚡ My Portal";
+            document.getElementById("portalAuthBtn").textContent = "✔ " + newCitizen.ign; switchTab("dashboard");
+            showToast("🎉 Account Verified! Welcome, " + newCitizen.ign + "!");
+        });
+
+        document.getElementById("portalLoginForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            const btn = document.getElementById("loginSubmitBtn"), email = document.getElementById("loginEmail").value.trim().toLowerCase(), pass = document.getElementById("loginPass").value.trim();
+            if (email === OWNER_EMAIL.toLowerCase()) {
+                if (pass !== OWNER_PASS) { showToast("❌ Incorrect Owner Password!", true); return; }
+                currentUser = { email: OWNER_EMAIL, name: "VD Corp Owner", role: "owner" }; showToast("👑 Welcome Owner! VD Corp Studio unlocked.");
+            } else {
+                btn.disabled = true; btn.textContent = "⏳ Checking Cloud Account...";
+                if (isCloudActive && db) { try { const snap = await getDoc(doc(db, "ignis_smp_store", "ignis_citizens")); if (snap.exists() && snap.data().payload) state.ignis_citizens = JSON.parse(snap.data().payload); } catch (err) {} }
+                btn.disabled = false; btn.textContent = "Sign In To Portal";
+                const found = readData("ignis_citizens").find(c => c.email === email);
+                if (!found) { showToast("🚫 No Citizen Account found! Create an account first.", true); setAuthMode("signup"); document.getElementById("regEmail").value = email; return; }
+                if (found.pass !== pass) { showToast("❌ Incorrect Password!", true); return; }
+                currentUser = Object.assign({}, found, { role: "customer" }); showToast("🔥 Signed in as Citizen (" + found.ign + ")");
+            }
+            e.target.reset(); closeAuthModal();
+            const dashBtn = document.getElementById("nav-dashboard"); dashBtn.classList.remove("hidden"); dashBtn.textContent = currentUser.role === "owner" ? "👑 Owner Studio" : "⚡ My Portal";
+            document.getElementById("portalAuthBtn").textContent = currentUser.role === "owner" ? "👑 Owner Active" : "✔ " + currentUser.ign; switchTab("dashboard");
+        });
+
+        document.getElementById("whitelistForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            const btn = document.getElementById("wlSubmitBtn"), email = document.getElementById("wlEmail").value.trim().toLowerCase();
+            btn.disabled = true; btn.textContent = "🔍 Verifying & Submitting...";
+            const check = await verifyEmailGenuine(email);
+            if (!check.ok) { btn.disabled = false; btn.textContent = "🔥 Submit Whitelist Application"; showToast("❌ " + check.reason, true); return; }
+            if (isCloudActive && db) { try { const snap = await getDoc(doc(db, "ignis_smp_store", "ignis_wl")); if (snap.exists() && snap.data().payload) state.ignis_wl = JSON.parse(snap.data().payload); } catch (err) {} }
+            const list = readData("ignis_wl");
+            list.unshift({ id: Date.now(), ign: document.getElementById("wlIgn").value.trim(), type: document.getElementById("wlType").value, discord: document.getElementById("wlDiscord").value.trim(), email, style: document.getElementById("wlStyle").value, clan: document.getElementById("wlClan").value, reason: document.getElementById("wlReason").value.trim(), status: "Pending Review" });
+            await writeData("ignis_wl", list);
+            btn.disabled = false; btn.textContent = "🔥 Submit Whitelist Application"; e.target.reset();
+            showToast("🔥 Whitelist Pass sent live to VD Corp Studio!");
+        });
+
+        document.getElementById("addBossEventForm").addEventListener("submit", async e => {
+            e.preventDefault(); if (!currentUser || currentUser.role !== "owner") return;
+            const events = readData("ignis_events");
+            events.unshift({ id: Date.now(), title: document.getElementById("evTitle").value.trim(), tag: document.getElementById("evTag").value, zone: document.getElementById("evZone").value.trim(), desc: document.getElementById("evDesc").value.trim() });
+            await writeData("ignis_events", events); e.target.reset(); renderBosses(); renderDashboard(); showToast("🐉 Event published live!");
+        });
+
+        document.getElementById("fullSiteContentForm").addEventListener("submit", async e => {
+            e.preventDefault(); if (!currentUser || currentUser.role !== "owner") return;
+            const stepsArr = document.getElementById("editStepsText").value.split("\n").map(l => { const p = l.split("|"); return p.length >= 2 ? { title: p[0].trim(), desc: p.slice(1).join("|").trim() } : null; }).filter(Boolean);
+            const rulesArr = document.getElementById("editRulesText").value.split("\n").map(s => s.trim()).filter(Boolean);
+            const terrArr = document.getElementById("editTerritoriesText").value.split("\n").map(l => { const p = l.split("|"); return p.length >= 3 ? { title: p[0].trim(), tag: p[1].trim(), desc: p.slice(2).join("|").trim() } : null; }).filter(Boolean);
+            const faqArr = document.getElementById("editFaqText").value.split("\n").map(l => { const p = l.split("|"); return p.length >= 2 ? { q: p[0].trim(), a: p.slice(1).join("|").trim() } : null; }).filter(Boolean);
+            await writeData("ignis_cfg", {
+                serverIp: document.getElementById("editServerIp").value.trim(), contactEmail: document.getElementById("editContactEmail").value.trim(), discordLink: document.getElementById("editDiscordLink").value.trim(),
+                heroBadge: document.getElementById("editHeroBadge").value.trim(), announcement: document.getElementById("editAnnouncement").value.trim(), heroDesc: document.getElementById("editHeroDesc").value.trim(), vdBio: document.getElementById("editVdBio").value.trim(),
+                stepsSubHeading: document.getElementById("editStepsSubHeading").value.trim(), stepsHeading: document.getElementById("editStepsHeading").value.trim(), steps: stepsArr.length ? stepsArr : DEFAULT_CONFIG.steps,
+                rulesSubHeading: document.getElementById("editRulesSubHeading").value.trim(), rulesHeading: document.getElementById("editRulesHeading").value.trim(), rules: rulesArr.length ? rulesArr : DEFAULT_CONFIG.rules,
+                territoriesHeading: document.getElementById("editTerritoriesHeading").value.trim(), armoryHeading: document.getElementById("editArmoryHeading").value.trim(), armorySubtext: DEFAULT_CONFIG.armorySubtext,
+                bossesHeading: document.getElementById("editBossesHeading").value.trim(), bossesSubtext: DEFAULT_CONFIG.bossesSubtext, whitelistHeading: document.getElementById("editWhitelistHeading").value.trim(), whitelistSubtext: DEFAULT_CONFIG.whitelistSubtext, faqHeading: DEFAULT_CONFIG.faqHeading,
+                territories: terrArr.length ? terrArr : DEFAULT_CONFIG.territories, faqs: faqArr.length ? faqArr : DEFAULT_CONFIG.faqs
+            });
+            applySiteConfig(); showToast("💾 All website updates saved live to cloud!");
+        });
+
+        function renderWeapons() {
+            const grid = document.getElementById("weaponsGrid"), shortcut = document.getElementById("armoryOwnerShortcut"), allWeapons = readData("ignis_wp") || [], isOwner = currentUser && currentUser.role === "owner";
+            shortcut.innerHTML = isOwner ? '<button type="button" data-tab="dashboard" class="px-4 py-2.5 rounded-xl bg-amber-500 text-black font-black text-xs uppercase tracking-wider active:scale-95">+ Forge / Manage Weapons</button>' : "";
+            const visibleWeapons = isOwner ? allWeapons : allWeapons.filter(w => !w.retired);
+            if (visibleWeapons.length === 0) { grid.innerHTML = '<div class="obsidian-card p-8 rounded-3xl lg:col-span-2 text-center"><p class="text-sm text-zinc-400">No active weapons in Armory right now.</p></div>'; return; }
+            grid.innerHTML = visibleWeapons.map(w => {
+                const photoHtml = w.photo ? '<img src="' + w.photo + '" alt="' + w.name + '" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-amber-400/40 shrink-0 shadow-lg">' : '<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-500/20 to-red-600/20 border border-amber-400/30 flex items-center justify-center text-4xl shrink-0">⚔️</div>';
+                const recipeSlots = (w.recipe || Array(9).fill(null)).map(slotId => { const item = slotId ? getItemById(slotId) : null; return '<div title="' + (item ? item.name : 'Empty') + '" class="mc-slot w-10 h-10 sm:w-11 sm:h-11 rounded-md flex flex-col items-center justify-center p-0.5">' + (item ? '<span class="text-base leading-none">' + item.icon + '</span><span class="text-[7px] text-amber-200 truncate w-full text-center">' + item.name.split(" ")[0] + '</span>' : '') + '</div>'; }).join("");
+                const retiredBadge = w.retired ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-600/30 text-red-300 border border-red-500/50">OUT / DISABLED</span>' : "";
+                const ownerActions = isOwner ? '<div class="flex gap-2"><button type="button" data-action="edit-weapon" data-id="' + w.id + '" class="text-[11px] font-bold text-amber-300 hover:underline">✏️ Edit</button><button type="button" data-action="toggle-retire-weapon" data-id="' + w.id + '" class="text-[11px] font-bold text-orange-300 hover:underline">' + (w.retired ? '✅ Enable' : '🚫 Out') + '</button><button type="button" data-action="del-weapon" data-id="' + w.id + '" class="text-[11px] font-bold text-red-400 hover:underline">🗑️ Delete</button></div>' : "";
+                return '<div class="obsidian-card ' + (w.retired ? 'opacity-60 border-red-500/40' : '') + ' p-6 rounded-3xl flex flex-col justify-between space-y-5"><div class="flex items-start gap-4">' + photoHtml + '<div class="flex-1 min-w-0 space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/30">' + w.rarity + '</span>' + retiredBadge + '</div>' + ownerActions + '</div><h3 class="font-royal font-black text-xl text-white truncate">' + w.name + '</h3><p class="font-code text-xs font-extrabold text-orange-400">⚡ ' + (w.ability || '') + '</p><p class="text-xs text-zinc-300 leading-relaxed">' + w.desc + '</p></div></div><div class="bg-black/60 border border-white/10 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4"><div class="space-y-1.5 flex-1 min-w-[160px]"><span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 block">📍 Crafting Location & Coords</span><p class="font-code text-xs font-bold text-emerald-300 break-words">' + (w.coords || 'Citadel Anvil') + '</p><span class="text-[10px] text-zinc-400 block pt-1">3×3 Crafting Pattern ➔</span></div><div class="mc-table-box p-2 rounded-xl grid grid-cols-3 gap-1 shrink-0">' + recipeSlots + '</div></div></div>';
+            }).join("");
+        }
+
+        function renderBosses() {
+            const grid = document.getElementById("bossesGrid"), shortcut = document.getElementById("bossesOwnerShortcut"), events = readData("ignis_events") || [], isOwner = currentUser && currentUser.role === "owner";
+            shortcut.innerHTML = isOwner ? '<button type="button" data-tab="dashboard" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-black text-xs uppercase tracking-wider active:scale-95">+ Add / Manage Events</button>' : "";
+            if (events.length === 0) { grid.innerHTML = '<div class="obsidian-card p-8 rounded-3xl md:col-span-3 text-center"><p class="text-sm text-zinc-400">No active bosses or events scheduled right now.</p></div>'; return; }
+            grid.innerHTML = events.map(ev => '<div class="obsidian-card p-7 rounded-3xl space-y-3 flex flex-col justify-between"><div class="space-y-2.5"><div class="flex justify-between items-center"><span class="text-3xl">🐉</span><span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-red-500/20 text-red-300 border border-red-500/40">' + ev.tag + '</span></div><h3 class="font-epic font-black text-xl text-white">' + ev.title + '</h3><p class="text-xs text-zinc-400 leading-relaxed">' + ev.desc + '</p></div><div class="pt-3 border-t border-white/10 text-[11px] font-code text-orange-300">📍 ' + ev.zone + '</div></div>').join("");
+        }
+
+        function renderDashboard() {
+            if (!currentUser) return;
+            const ownerDiv = document.getElementById("ownerDashboard"), custDiv = document.getElementById("customerDashboard");
+            if (currentUser.role === "owner") {
+                ownerDiv.classList.remove("hidden"); custDiv.classList.add("hidden"); applySiteConfig(); renderCraftingBuilder();
+                const weapons = readData("ignis_wp") || []; document.getElementById("manageWpCount").textContent = weapons.length;
+                document.getElementById("ownerWeaponsManageList").innerHTML = weapons.length === 0 ? '<p class="text-xs text-zinc-400">No weapons in Armory.</p>' : weapons.map(w => '<div class="bg-black/65 border border-white/10 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3"><div><span class="font-bold text-sm text-white">' + w.name + '</span> <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold">' + w.rarity + '</span> ' + (w.retired ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/25 text-red-300 font-bold">OUT OF REALM</span>' : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">LIVE</span>') + '<p class="text-[11px] text-zinc-400 font-code mt-0.5">' + w.coords + '</p></div><div class="flex flex-wrap gap-2"><button type="button" data-action="edit-weapon" data-id="' + w.id + '" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold">✏️ Edit</button><button type="button" data-action="toggle-retire-weapon" data-id="' + w.id + '" class="px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 border border-orange-400/30 text-xs font-extrabold">' + (w.retired ? '✅ Bring Back' : '🚫 Mark Out') + '</button><button type="button" data-action="del-weapon" data-id="' + w.id + '" class="px-3 py-1.5 rounded-xl bg-red-600/25 text-red-300 border border-red-500/40 text-xs font-extrabold">🗑️ Delete</button></div></div>').join("");
+                const events = readData("ignis_events") || [];
+                document.getElementById("ownerEventsManageList").innerHTML = events.length === 0 ? '<p class="text-xs text-zinc-400">No events published.</p>' : events.map(ev => '<div class="bg-black/65 border border-white/10 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3"><div><span class="font-bold text-sm text-white">' + ev.title + '</span> <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-bold">' + ev.tag + '</span><p class="text-[11px] text-zinc-400 mt-0.5">' + ev.zone + ' — ' + ev.desc + '</p></div><button type="button" data-action="del-event" data-id="' + ev.id + '" class="px-3 py-1.5 rounded-xl bg-red-600/25 text-red-300 border border-red-500/40 text-xs font-extrabold">🗑️ Delete</button></div>').join("");
+                const list = readData("ignis_wl") || []; document.getElementById("wlCount").textContent = list.length;
+                document.getElementById("adminWhitelistList").innerHTML = list.length === 0 ? '<p class="text-xs text-zinc-400">No citizen whitelist applications submitted yet.</p>' : list.map(item => {
+                    const badgeClass = item.status === "Approved" ? "bg-emerald-500/20 text-emerald-300" : (item.status === "Rejected" ? "bg-red-500/20 text-red-300" : "bg-orange-500/20 text-orange-300");
+                    return '<div class="bg-black/65 border border-white/10 p-4 rounded-2xl flex flex-wrap justify-between items-center gap-3"><div class="space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="font-code font-extrabold text-white text-sm">' + item.ign + '</span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold">' + item.type + '</span><span class="text-[10px] px-2.5 py-0.5 rounded-full font-extrabold ' + badgeClass + '">' + item.status + '</span></div><p class="text-xs text-zinc-400">Discord: <span class="text-zinc-200">' + item.discord + '</span> • Email: <span class="text-zinc-200">' + item.email + '</span> • ' + item.style + ' (' + (item.clan || 'Solo') + ')</p><p class="text-xs text-zinc-500 italic">"' + item.reason + '"</p></div><div class="flex gap-2"><button type="button" data-action="wl-status" data-id="' + item.id + '" data-status="Approved" class="px-3.5 py-1.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold active:scale-95">Approve</button><button type="button" data-action="wl-status" data-id="' + item.id + '" data-status="Rejected" class="px-3.5 py-1.5 rounded-xl bg-red-600/30 hover:bg-red-600/50 border border-red-500/40 text-red-300 text-xs font-extrabold active:scale-95">Reject</button></div></div>';
+                }).join("");
+                const citizens = readData("ignis_citizens") || []; document.getElementById("citCount").textContent = citizens.length;
+                document.getElementById("adminCitizensList").innerHTML = citizens.length === 0 ? '<p class="text-xs text-zinc-400">No verified citizen accounts created yet.</p>' : citizens.map(c => '<div class="bg-black/50 border border-white/10 px-4 py-3 rounded-xl flex flex-wrap justify-between items-center gap-2 text-xs"><span>✔ <strong class="text-white">' + c.name + '</strong> (<span class="font-code text-amber-300">' + c.ign + '</span>) — ' + c.type + '</span><span class="text-zinc-400">' + c.email + ' • Discord: ' + c.discord + '</span></div>').join("");
+            } else {
+                ownerDiv.classList.add("hidden"); custDiv.classList.remove("hidden");
+                document.getElementById("custNameTitle").textContent = currentUser.name || "Citizen"; document.getElementById("custEmailTitle").textContent = currentUser.email;
+                document.getElementById("customerProfileDetails").innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div class="bg-black/50 border border-white/10 p-3.5 rounded-xl"><span class="text-[10px] uppercase text-zinc-400 font-bold block">IGN</span><span class="font-code text-sm font-bold text-white">' + (currentUser.ign || "-") + '</span></div><div class="bg-black/50 border border-white/10 p-3.5 rounded-xl"><span class="text-[10px] uppercase text-zinc-400 font-bold block">Edition</span><span class="text-xs font-bold text-amber-300">' + (currentUser.type || "-") + '</span></div><div class="bg-black/50 border border-white/10 p-3.5 rounded-xl"><span class="text-[10px] uppercase text-zinc-400 font-bold block">Discord</span><span class="text-xs font-bold text-zinc-200">' + (currentUser.discord || "-") + '</span></div></div>';
+                const myApps = (readData("ignis_wl") || []).filter(x => x.email === currentUser.email), statusCard = document.getElementById("customerStatusCard");
+                if (myApps.length === 0) {
+                    statusCard.innerHTML = '<div class="text-center py-5 space-y-4 border-t border-white/10"><p class="text-sm text-zinc-300">No Whitelist Pass request linked to this email yet.</p><button type="button" data-tab="whitelist" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider active:scale-95">Apply For Whitelist Pass</button></div>';
+                } else {
+                    const app = myApps[0], statusStyle = app.status === "Approved" ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : (app.status === "Rejected" ? "bg-red-500/20 text-red-300 border border-red-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-500/40");
+                    statusCard.innerHTML = '<div class="obsidian-card p-6 rounded-2xl space-y-3"><div class="flex justify-between items-center"><span class="text-xs uppercase font-bold text-zinc-400">Whitelist IGN: <strong class="text-white font-code">' + app.ign + '</strong></span><span class="px-3 py-1 rounded-full text-xs font-extrabold ' + statusStyle + '">' + app.status + '</span></div><p class="text-xs text-zinc-400">Edition: <span class="text-zinc-200">' + app.type + '</span> • Style: <span class="text-zinc-200">' + app.style + '</span></p><p class="text-xs text-zinc-400">Realm IP: <span class="font-code font-bold text-amber-300">' + readData("ignis_cfg").serverIp + '</span></p></div>';
+                }
+            }
+        }
+
+        applySiteConfig(); renderWeapons(); renderBosses(); renderCraftingBuilder();
+    </script>
+</body>
+</html>
