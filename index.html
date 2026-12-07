@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IGNIS SMP — BY VD CORPORATION</title>
+    <title id="pageTitleTag">IGNIS SMP — BY VD CORPORATION</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,8 +102,8 @@
             <button type="button" data-tab="home" class="flex items-center gap-3 text-left bg-transparent border-0 p-0 active:scale-95 transition">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-600 to-red-700 flex items-center justify-center text-xl shadow-lg pointer-events-none">🔥</div>
                 <div class="pointer-events-none">
-                    <span class="font-royal font-black text-xl sm:text-2xl tracking-wider molten-title block leading-none">IGNIS SMP</span>
-                    <span class="text-[10px] font-extrabold tracking-[0.28em] text-amber-400/85 uppercase block mt-0.5">By VD Corporation</span>
+                    <span id="navBrandTitle" class="font-royal font-black text-xl sm:text-2xl tracking-wider molten-title block leading-none">IGNIS SMP</span>
+                    <span id="navBrandSub" class="text-[10px] font-extrabold tracking-[0.28em] text-amber-400/85 uppercase block mt-0.5">By VD Corporation</span>
                 </div>
             </button>
 
@@ -120,35 +120,37 @@
                 🔐 Sign In / Register
             </button>
         </div>
-    </header><!-- Main Container -->
+    </header>
+
+    <!-- Main Container -->
     <main class="relative z-10 max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 flex-1">
 
         <!-- TAB 1: SANCTUARY -->
         <section id="tab-home" class="tab-section space-y-12">
             <div class="obsidian-panel rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
                 <span id="heroBadge" class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-[0.22em] uppercase mb-5"></span>
-                <h1 class="font-royal text-5xl sm:text-7xl md:text-8xl font-black tracking-wide molten-title leading-tight mb-3">IGNIS SMP</h1>
-                <p class="font-epic text-sm sm:text-base font-extrabold tracking-[0.35em] gold-shimmer uppercase mb-6">— CRAFTED BY VD CORPORATION —</p>
+                <h1 id="heroMainTitle" class="font-royal text-5xl sm:text-7xl md:text-8xl font-black tracking-wide molten-title leading-tight mb-3">IGNIS SMP</h1>
+                <p id="heroSubTagline" class="font-epic text-sm sm:text-base font-extrabold tracking-[0.35em] gold-shimmer uppercase mb-6">— CRAFTED BY VD CORPORATION —</p>
                 <p id="heroDesc" class="max-w-2xl mx-auto text-zinc-300 text-sm sm:text-base font-medium leading-relaxed mb-8"></p>
 
                 <div class="max-w-lg mx-auto bg-black/80 border border-amber-500/45 rounded-2xl p-2.5 flex items-center justify-between shadow-2xl mb-8">
                     <div class="px-4 text-left">
-                        <span class="block text-[10px] uppercase tracking-[0.2em] text-amber-400/80 font-extrabold">Official Realm Address</span>
+                        <span id="heroIpLabel" class="block text-[10px] uppercase tracking-[0.2em] text-amber-400/80 font-extrabold">Official Java Realm Address</span>
                         <span id="displayServerIp" class="font-code font-extrabold text-white text-base sm:text-lg tracking-wide"></span>
                     </div>
-                    <button type="button" data-action="copy-ip" class="bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 hover:brightness-110 text-white font-extrabold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+                    <button type="button" id="heroCopyIpBtn" data-action="copy-ip" class="bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 hover:brightness-110 text-white font-extrabold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-lg transition active:scale-95">
                         📋 Copy IP
                     </button>
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-4">
-                    <button type="button" data-action="open-signup" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-[0.15em] shadow-xl transition active:scale-95">
+                    <button type="button" id="heroBtn1" data-action="open-signup" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-[0.15em] shadow-xl transition active:scale-95">
                         ✨ Create Citizen Account
                     </button>
-                    <button type="button" data-tab="features" class="px-7 py-3.5 rounded-xl bg-orange-600/20 hover:bg-orange-600/35 text-amber-300 font-extrabold text-xs uppercase tracking-[0.15em] border border-amber-400/40 transition active:scale-95">
+                    <button type="button" id="heroBtn2" data-tab="features" class="px-7 py-3.5 rounded-xl bg-orange-600/20 hover:bg-orange-600/35 text-amber-300 font-extrabold text-xs uppercase tracking-[0.15em] border border-amber-400/40 transition active:scale-95">
                         ⚒️ Custom Weapons & Recipes
                     </button>
-                    <button type="button" data-tab="whitelist" class="px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-extrabold text-xs uppercase tracking-[0.15em] border border-white/15 transition active:scale-95">
+                    <button type="button" id="heroBtn3" data-tab="whitelist" class="px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-extrabold text-xs uppercase tracking-[0.15em] border border-white/15 transition active:scale-95">
                         📜 Apply Whitelist Pass
                     </button>
                 </div>
@@ -156,7 +158,7 @@
 
             <div class="space-y-5">
                 <div class="text-center">
-                    <span class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-amber-400">Discover The World</span>
+                    <span id="territoriesSubHeading" class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-amber-400">Discover The World</span>
                     <h2 id="territoriesHeading" class="font-royal text-2xl sm:text-3xl font-black text-white mt-1"></h2>
                 </div>
                 <div id="homeTerritoriesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -179,13 +181,11 @@
                     <ul id="homeRulesList" class="space-y-3 text-xs sm:text-sm text-zinc-300"></ul>
                 </div>
             </div>
-        </section>
-
-        <!-- TAB 2: ARMORY & RECIPES -->
+        </section><!-- TAB 2: ARMORY & RECIPES -->
         <section id="tab-features" class="tab-section hidden space-y-6">
             <div class="obsidian-panel p-7 rounded-3xl flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Custom Forge, Coords & 3×3 Recipes</span>
+                    <span id="armoryTag" class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Custom Forge, Coords & 3×3 Recipes</span>
                     <h2 id="armoryHeading" class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1"></h2>
                     <p id="armorySubtext" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
                 </div>
@@ -198,7 +198,7 @@
         <section id="tab-bosses" class="tab-section hidden space-y-8">
             <div class="obsidian-panel p-7 sm:p-10 rounded-[2rem] flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-red-400">World Raids & Realm Events</span>
+                    <span id="bossesTag" class="text-xs font-extrabold uppercase tracking-[0.25em] text-red-400">World Raids & Realm Events</span>
                     <h2 id="bossesHeading" class="font-royal text-3xl sm:text-5xl font-black molten-title mt-1"></h2>
                     <p id="bossesSubtext" class="max-w-2xl text-xs sm:text-sm text-zinc-400 mt-2"></p>
                 </div>
@@ -211,7 +211,7 @@
         <section id="tab-whitelist" class="tab-section hidden max-w-2xl mx-auto">
             <div class="obsidian-panel p-7 sm:p-10 rounded-[2rem]">
                 <div class="text-center mb-7">
-                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Citizen Entry Gate</span>
+                    <span id="whitelistTag" class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Citizen Entry Gate</span>
                     <h2 id="whitelistHeading" class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1"></h2>
                     <p id="whitelistSubtext" class="text-xs sm:text-sm text-zinc-400 mt-2"></p>
                 </div>
@@ -219,33 +219,32 @@
                 <form id="whitelistForm" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Minecraft Username (IGN) *</label>
+                            <label id="lblWlIgn" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Minecraft Username (IGN) *</label>
                             <input type="text" id="wlIgn" required placeholder="e.g. IgnisWarrior" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Account Edition *</label>
+                            <label id="lblWlType" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Java Account Edition *</label>
                             <select id="wlType" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
                                 <option value="Cracked / TLauncher">Cracked / TLauncher</option>
                                 <option value="Premium Java">Premium Java (Official)</option>
-                                <option value="Bedrock / Pocket Edition">Bedrock / PE (Mobile)</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Discord Username *</label>
+                            <label id="lblWlDiscord" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Discord Username *</label>
                             <input type="text" id="wlDiscord" required placeholder="e.g. warrior_xd" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Genuine Email Address *</label>
+                            <label id="lblWlEmail" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Genuine Email Address *</label>
                             <input type="email" id="wlEmail" required placeholder="yourname@gmail.com" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Combat / Play Style *</label>
+                            <label id="lblWlStyle" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Combat / Play Style *</label>
                             <select id="wlStyle" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
                                 <option value="PvP Champion">⚔️ PvP Champion</option>
                                 <option value="Architect / Builder">🏰 Architect / Builder</option>
@@ -254,7 +253,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Squad Preference *</label>
+                            <label id="lblWlClan" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Squad Preference *</label>
                             <select id="wlClan" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
                                 <option value="Solo Adventurer">🐺 Solo Adventurer</option>
                                 <option value="Looking To Join Clan">🛡️ Looking To Join Clan</option>
@@ -264,7 +263,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Your Story & Why You Want to Join *</label>
+                        <label id="lblWlReason" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300/90 mb-1.5">Your Story & Why You Want to Join *</label>
                         <textarea id="wlReason" required rows="3" placeholder="Tell VD Corporation what makes you worthy of IGNIS SMP..." class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none"></textarea>
                     </div>
 
@@ -279,31 +278,31 @@
         <section id="tab-details" class="tab-section hidden max-w-4xl mx-auto space-y-8">
             <div class="obsidian-panel p-7 sm:p-10 rounded-[2rem] space-y-7">
                 <div class="border-b border-white/10 pb-6 text-center sm:text-left">
-                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Official Founders & Community</span>
-                    <h2 class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1">VD CORPORATION</h2>
+                    <span id="vdCorpTag" class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Official Founders & Community</span>
+                    <h2 id="vdCorpHeading" class="font-royal text-3xl sm:text-4xl font-black molten-title mt-1">VD CORPORATION</h2>
                     <p id="vdCorpBio" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="obsidian-card p-5 rounded-2xl">
-                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Official Contact Mail</span>
+                        <span id="lblContactEmail" class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Official Contact Mail</span>
                         <div class="flex items-center justify-between gap-2 mt-2">
                             <span id="displayContactEmail" class="font-code text-xs sm:text-sm font-bold text-white break-all"></span>
-                            <button type="button" data-action="copy-email" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-xs font-bold shrink-0 active:scale-95">Copy</button>
+                            <button type="button" id="copyEmailBtn" data-action="copy-email" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-xs font-bold shrink-0 active:scale-95">Copy</button>
                         </div>
                     </div>
 
                     <div class="obsidian-card p-5 rounded-2xl">
-                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Official Discord Hub</span>
+                        <span id="lblDiscordHub" class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Official Discord Hub</span>
                         <div id="discordDisplayBox" class="mt-2"></div>
                     </div>
 
                     <div class="obsidian-card p-5 rounded-2xl sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Realm Address</span>
+                            <span id="lblDetailsIp" class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400/80">Java Realm Address</span>
                             <p id="detailsServerIp" class="font-code text-base font-extrabold text-orange-300 mt-1"></p>
                         </div>
-                        <button type="button" data-action="copy-ip" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider active:scale-95">
+                        <button type="button" id="detailsCopyIpBtn" data-action="copy-ip" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider active:scale-95">
                             📋 Copy IP
                         </button>
                     </div>
@@ -312,32 +311,30 @@
 
             <div class="obsidian-panel p-7 sm:p-9 rounded-[2rem] space-y-5">
                 <div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400">Citizen Guide</span>
+                    <span id="faqSubHeading" class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400">Citizen Guide</span>
                     <h3 id="faqHeading" class="font-epic text-xl font-black text-white mt-1"></h3>
                 </div>
                 <div id="faqDisplayGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
             </div>
-        </section>
-
-        <!-- TAB 6: UNIFIED PORTAL -->
+        </section><!-- TAB 6: UNIFIED PORTAL -->
         <section id="tab-dashboard" class="tab-section hidden space-y-6">
             <div id="ownerDashboard" class="hidden space-y-6">
                 <div class="obsidian-panel p-6 sm:p-8 rounded-3xl flex flex-wrap items-center justify-between gap-4 border-amber-400/50">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Verified Owner • darjivraj3414@gmail.com</span>
-                        <h2 class="font-royal text-2xl sm:text-3xl font-black molten-title mt-1">VD CORP MASTER COMMAND STUDIO</h2>
-                        <p class="text-xs text-zinc-400 mt-1">Sabhi changes cloud par live save honge aur har player ko real-time dikhenge.</p>
+                        <span id="ownerBadgeText" class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Verified Owner • darjivraj3414@gmail.com</span>
+                        <h2 id="ownerStudioTitle" class="font-royal text-2xl sm:text-3xl font-black molten-title mt-1">VD CORP MASTER COMMAND STUDIO</h2>
+                        <p id="ownerStudioSub" class="text-xs text-zinc-400 mt-1">Sabhi changes cloud par live save honge aur har player ko real-time dikhenge.</p>
                     </div>
-                    <button type="button" data-action="logout" class="px-4 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-extrabold uppercase active:scale-95">
+                    <button type="button" id="ownerLogoutBtn" data-action="logout" class="px-4 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-extrabold uppercase active:scale-95">
                         🚪 Sign Out
                     </button>
                 </div>
 
                 <div class="flex flex-wrap gap-2 bg-zinc-900/95 p-2 rounded-2xl border border-white/10">
-                    <button type="button" data-owner-sub="weapons" class="owner-sub-btn nav-pill-active px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">⚔️ Weapons & 3×3 Forge</button>
-                    <button type="button" data-owner-sub="events" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">🐉 Bosses & Events</button>
-                    <button type="button" data-owner-sub="content" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">📝 Edit Rules, Steps & All Text</button>
-                    <button type="button" data-owner-sub="citizens" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">📜 Whitelist & Citizens</button>
+                    <button type="button" id="subTabBtnWeapons" data-owner-sub="weapons" class="owner-sub-btn nav-pill-active px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">⚔️ Weapons & 3×3 Forge</button>
+                    <button type="button" id="subTabBtnEvents" data-owner-sub="events" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">🐉 Bosses & Events</button>
+                    <button type="button" id="subTabBtnContent" data-owner-sub="content" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">📝 Edit Rules, Steps & All Text</button>
+                    <button type="button" id="subTabBtnCitizens" data-owner-sub="citizens" class="owner-sub-btn text-zinc-300 hover:text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider">📜 Whitelist & Citizens</button>
                 </div>
 
                 <!-- SUB-TAB A: WEAPONS -->
@@ -345,7 +342,7 @@
                     <div class="obsidian-panel p-6 sm:p-8 rounded-3xl space-y-6 border-orange-500/40">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <span class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-orange-400">Complete Minecraft Item Forge</span>
+                                <span id="forgeTag" class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-orange-400">Complete Minecraft Java Item Forge</span>
                                 <h3 id="weaponBuilderHeading" class="font-epic font-black text-xl sm:text-2xl text-white mt-0.5">⚔️ FORGE OR EDIT CUSTOM WEAPON</h3>
                             </div>
                             <button type="button" id="cancelEditWeaponBtn" data-action="cancel-edit-weapon" class="hidden px-3.5 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-amber-300 border border-amber-400/30">✕ Cancel Edit</button>
@@ -355,11 +352,11 @@
                             <div class="space-y-4">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Weapon Name *</label>
+                                        <label id="lblWpName" class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Weapon Name *</label>
                                         <input type="text" id="wpName" placeholder="e.g. Hellfire Katana" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Rarity Tier *</label>
+                                        <label id="lblWpRarity" class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Rarity Tier *</label>
                                         <select id="wpRarity" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
                                             <option value="Mythic">🔥 Mythic</option>
                                             <option value="Legendary">👑 Legendary</option>
@@ -371,17 +368,17 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Special Ability / Power *</label>
+                                        <label id="lblWpAbility" class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Special Ability / Power *</label>
                                         <input type="text" id="wpAbility" placeholder="e.g. Meteor Slash (+18 DMG)" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Crafting Location & Coords *</label>
+                                        <label id="lblWpCoords" class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Crafting Location & Coords *</label>
                                         <input type="text" id="wpCoords" placeholder="e.g. Lava Forge • X: -420, Y: 72, Z: 890" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm font-code text-white outline-none">
                                     </div>
                                 </div>
 
                                 <div class="bg-black/50 border border-white/10 p-4 rounded-2xl space-y-2.5">
-                                    <label class="block text-[11px] font-bold uppercase text-amber-300">Weapon Photo (Upload Image OR Paste URL)</label>
+                                    <label id="lblWpPhoto" class="block text-[11px] font-bold uppercase text-amber-300">Weapon Photo (Upload Image OR Paste URL)</label>
                                     <input type="file" id="wpPhotoFile" accept="image/*" class="text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-amber-500 file:text-black">
                                     <input type="url" id="wpPhotoUrl" placeholder="Or paste image link (https://...)" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
                                     <div id="wpPhotoPreviewBox" class="hidden pt-1 flex items-center gap-3">
@@ -391,14 +388,14 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Weapon Lore / Description *</label>
+                                    <label id="lblWpDesc" class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Weapon Lore / Description *</label>
                                     <textarea id="wpDesc" rows="2" placeholder="Describe the weapon's powers and lore..." class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></textarea>
                                 </div>
                             </div>
 
                             <div class="bg-black/55 border border-amber-500/30 p-5 rounded-2xl space-y-3.5">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🧱 3×3 Minecraft Crafting Table</span>
+                                    <span id="lblCraftTable" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🧱 3×3 Minecraft Crafting Table</span>
                                     <button type="button" data-action="clear-crafting" class="text-[11px] font-bold text-red-400 hover:underline">Clear Grid</button>
                                 </div>
 
@@ -426,7 +423,7 @@
                                 </div>
 
                                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
-                                    <button type="button" data-action="lock-recipe" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider active:scale-95">
+                                    <button type="button" id="lockRecipeBtn" data-action="lock-recipe" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider active:scale-95">
                                         🔒 Create Recipe
                                     </button>
                                     <span id="recipeLockStatus" class="text-[11px] font-bold text-zinc-400">Select items & click slots</span>
@@ -439,13 +436,15 @@
                     </div>
 
                     <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
-                        <h3 class="font-epic font-black text-lg text-white">🗡️ Manage Armory Weapons (<span id="manageWpCount">0</span>)</h3>
+                        <h3 id="manageWpHeading" class="font-epic font-black text-lg text-white">🗡️ Manage Armory Weapons (<span id="manageWpCount">0</span>)</h3>
                         <div id="ownerWeaponsManageList" class="space-y-3"></div>
                     </div>
-                </div><!-- SUB-TAB B: EVENTS -->
+                </div>
+
+                <!-- SUB-TAB B: EVENTS -->
                 <div id="owner-sub-events" class="owner-sub-panel hidden space-y-6">
                     <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
-                        <h3 class="font-epic font-black text-lg text-red-400">🐉 Add New Boss Raid or Realm Event</h3>
+                        <h3 id="addEventHeading" class="font-epic font-black text-lg text-red-400">🐉 Add New Boss Raid or Realm Event</h3>
                         <form id="addBossEventForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <input type="text" id="evTitle" required placeholder="Boss / Event Name" class="bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                             <select id="evTag" class="bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
@@ -455,12 +454,12 @@
                                 <option value="Special Event">🔥 Special Event</option>
                             </select>
                             <input type="text" id="evZone" required placeholder="Zone / Coords" class="bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-code text-white outline-none">
-                            <button type="submit" class="bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-wider rounded-xl py-2.5 px-4 active:scale-95">+ Publish Event</button>
+                            <button type="submit" id="publishEventBtn" class="bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-wider rounded-xl py-2.5 px-4 active:scale-95">+ Publish Event</button>
                             <input type="text" id="evDesc" required placeholder="Boss drops, timing, and rewards..." class="sm:col-span-4 bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                         </form>
                     </div>
                     <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-3">
-                        <h3 class="font-epic font-black text-lg text-white">📋 Active Bosses & Events</h3>
+                        <h3 id="activeEventsHeading" class="font-epic font-black text-lg text-white">📋 Active Bosses & Events</h3>
                         <div id="ownerEventsManageList" class="space-y-3"></div>
                     </div>
                 </div>
@@ -470,17 +469,35 @@
                     <form id="fullSiteContentForm" class="space-y-6">
                         <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h3 class="font-epic font-black text-lg text-amber-300">⚙️ IP, Discord, Announcement & Hero Text</h3>
+                                <h3 class="font-epic font-black text-lg text-amber-300">⚙️ IP, Discord, Announcement, Brand & Hero Text</h3>
                                 <button type="button" data-action="reset-default-content" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-amber-300 border border-amber-400/30">↺ Reset Default Text</button>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Realm Server IP</label><input type="text" id="editServerIp" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-code text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Java Realm Server IP</label><input type="text" id="editServerIp" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-code text-white outline-none"></div>
                                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Public Contact Email</label><input type="email" id="editContactEmail" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
-                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Discord Invite Link (Optional)</label><input type="url" id="editDiscordLink" placeholder="https://discord.gg/..." class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Discord Invite Link</label><input type="url" id="editDiscordLink" placeholder="https://discord.gg/..." class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
                                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Season Badge Text</label><input type="text" id="editHeroBadge" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Brand Title (Navbar & Hero)</label><input type="text" id="editBrandTitle" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Brand Sub-Tagline</label><input type="text" id="editBrandSub" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
                                 <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Top Announcement Banner</label><input type="text" id="editAnnouncement" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></div>
                                 <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Home Hero Intro Paragraph</label><textarea id="editHeroDesc" rows="2" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2 text-sm text-white outline-none"></textarea></div>
                                 <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">VD Corporation Bio</label><textarea id="editVdBio" rows="2" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-4 py-2 text-sm text-white outline-none"></textarea></div>
+                            </div>
+                        </div>
+
+                        <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
+                            <h3 class="font-epic font-black text-lg text-cyan-300">🧭 Edit Navbar Tabs, Hero Buttons & Footer Text</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Nav Tab 1 (Home)</label><input type="text" id="editNavHome" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Nav Tab 2 (Armory)</label><input type="text" id="editNavFeatures" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Nav Tab 3 (Bosses)</label><input type="text" id="editNavBosses" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Nav Tab 4 (Whitelist)</label><input type="text" id="editNavWhitelist" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Nav Tab 5 (VD Corp)</label><input type="text" id="editNavDetails" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Auth Button Label</label><input type="text" id="editPortalAuthLabel" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Hero CTA Button 1</label><input type="text" id="editHeroBtn1" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Hero CTA Button 2</label><input type="text" id="editHeroBtn2" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Hero CTA Button 3</label><input type="text" id="editHeroBtn3" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
+                                <div class="sm:col-span-3"><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Footer Text</label><input type="text" id="editFooterText" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></div>
                             </div>
                         </div>
 
@@ -503,17 +520,23 @@
                         </div>
 
                         <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-4">
-                            <h3 class="font-epic font-black text-lg text-amber-300">🌋 Edit Territories, Tab Headings & FAQ</h3>
+                            <h3 class="font-epic font-black text-lg text-amber-300">🌋 Edit Territories, Tab Headings, Subtexts & FAQ</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Territories Sub-Heading</label><input type="text" id="editTerritoriesSubHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
                                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Territories Section Heading</label><input type="text" id="editTerritoriesHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
                                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Armory Page Heading</label><input type="text" id="editArmoryHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Armory Page Subtext</label><input type="text" id="editArmorySubtext" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
                                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Bosses & Events Heading</label><input type="text" id="editBossesHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Bosses & Events Subtext</label><input type="text" id="editBossesSubtext" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
                                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Whitelist Page Heading</label><input type="text" id="editWhitelistHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Whitelist Page Subtext</label><input type="text" id="editWhitelistSubtext" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">FAQ Sub-Heading</label><input type="text" id="editFaqSubHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
+                                <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">FAQ Main Heading</label><input type="text" id="editFaqHeading" required class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></div>
                                 <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">Territories Cards (Format: Title | Badge | Description — 1 per line)</label><textarea id="editTerritoriesText" rows="4" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea></div>
                                 <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase text-amber-300 mb-1">FAQ Items (Format: Question | Answer — 1 per line)</label><textarea id="editFaqText" rows="4" class="w-full bg-black/75 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea></div>
                             </div>
                             <div class="flex justify-end pt-2">
-                                <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider shadow-lg active:scale-95">💾 Save All Changes Live To Cloud</button>
+                                <button type="submit" id="saveAllContentBtn" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-black text-xs uppercase tracking-wider shadow-lg active:scale-95">💾 Save All Changes Live To Cloud</button>
                             </div>
                         </div>
                     </form>
@@ -523,11 +546,11 @@
                 <div id="owner-sub-citizens" class="owner-sub-panel hidden space-y-6">
                     <div class="obsidian-panel p-6 sm:p-7 rounded-3xl space-y-5">
                         <div>
-                            <h3 class="font-epic font-black text-lg text-white mb-3">📜 Live Citizen Whitelist Applications (<span id="wlCount">0</span>)</h3>
+                            <h3 id="liveWlHeading" class="font-epic font-black text-lg text-white mb-3">📜 Live Citizen Whitelist Applications (<span id="wlCount">0</span>)</h3>
                             <div id="adminWhitelistList" class="space-y-3"></div>
                         </div>
                         <div class="border-t border-white/10 pt-5">
-                            <h3 class="font-epic font-black text-lg text-amber-300 mb-3">👥 Live Verified Citizen Accounts (<span id="citCount">0</span>)</h3>
+                            <h3 id="liveCitHeading" class="font-epic font-black text-lg text-amber-300 mb-3">👥 Live Verified Citizen Accounts (<span id="citCount">0</span>)</h3>
                             <div id="adminCitizensList" class="space-y-2"></div>
                         </div>
                     </div>
@@ -539,7 +562,7 @@
                 <div class="obsidian-panel p-7 sm:p-9 rounded-[2rem] space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                         <div>
-                            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-400">✔ Verified Citizen Profile</span>
+                            <span id="custBadgeText" class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-400">✔ Verified Java Citizen Profile</span>
                             <h2 id="custNameTitle" class="font-epic text-xl sm:text-2xl font-black text-white mt-0.5">Citizen</h2>
                             <p id="custEmailTitle" class="text-xs text-zinc-400">player@gmail.com</p>
                         </div>
@@ -552,7 +575,7 @@
         </section>
     </main>
 
-    <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+    <footer id="siteFooterText" class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-zinc-500">
         © 2026 <span class="font-epic font-bold text-amber-400">IGNIS SMP</span> — Crafted by <span class="text-white font-bold">VD CORPORATION</span>
     </footer>
 
@@ -561,8 +584,8 @@
         <div class="obsidian-panel max-w-md w-full p-6 sm:p-7 rounded-3xl space-y-5 relative my-8">
             <button type="button" data-action="close-auth" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
             <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400">IGNIS SMP Cloud Gateway</span>
-                <h3 class="font-royal text-2xl font-black molten-title mt-1">CITIZEN & OWNER PORTAL</h3>
+                <span id="authModalTag" class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-400">IGNIS SMP Cloud Gateway</span>
+                <h3 id="authModalHeading" class="font-royal text-2xl font-black molten-title mt-1">CITIZEN & OWNER PORTAL</h3>
             </div>
             <div class="grid grid-cols-2 gap-1.5 bg-black/70 p-1.5 rounded-2xl border border-white/10">
                 <button type="button" id="authTabSignIn" data-action="switch-auth-signin" class="nav-pill-active py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition">🔑 Sign In</button>
@@ -579,7 +602,7 @@
                     <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Minecraft IGN *</label><input type="text" id="regIgn" required minlength="3" maxlength="16" placeholder="e.g. RohanPvP" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Account Type *</label><select id="regType" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"><option value="Cracked / TLauncher">Cracked / TLauncher</option><option value="Premium Java">Premium Java</option><option value="Bedrock / PE">Bedrock / PE</option></select></div>
+                    <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Java Edition Type *</label><select id="regType" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"><option value="Cracked / TLauncher">Cracked / TLauncher</option><option value="Premium Java">Premium Java</option></select></div>
                     <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Discord Username *</label><input type="text" id="regDiscord" required minlength="2" placeholder="e.g. rohan_xd" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
                 </div>
                 <div><label class="block text-[11px] font-bold uppercase text-zinc-400 mb-1">Genuine Email Address (Auto-Checked) *</label><input type="email" id="regEmail" required placeholder="yourname@gmail.com" class="w-full bg-black/75 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></div>
@@ -587,9 +610,7 @@
                 <button type="submit" id="createAccBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-[0.2em] shadow-lg active:scale-95">✨ Verify & Create Citizen Account</button>
             </form>
         </div>
-    </div>
-
-    <script type="module">
+    </div><script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -604,6 +625,7 @@
 
         const OWNER_EMAIL = "darjivraj3414@gmail.com";
         const OWNER_PASS = "Vraj_3@ignis";
+        const SESSION_KEY = "ignis_current_user";
 
         const RAW_ITEMS = [
             ["netherite_ingot","Netherite Ingot","Ores & Ingots","⬛"],["netherite_scrap","Netherite Scrap","Ores & Ingots","🟫"],["ancient_debris","Ancient Debris","Ores & Ingots","🧱"],
@@ -678,21 +700,40 @@
             { id: 203, title: "Crown of Ashes", tag: "Clan War", zone: "Ashen Crucible Arena • X: 0, Y: 80, Z: 0", desc: "Bi-weekly faction battle hosted by VD Corporation. Winning clan claims exclusive relic blueprints." }
         ];
         const DEFAULT_CONFIG = {
+            brandTitle: "IGNIS SMP",
+            brandSub: "By VD Corporation",
+            navHome: "🏛️ Sanctuary",
+            navFeatures: "⚔️ Armory & Recipes",
+            navBosses: "🐉 Bosses & Events",
+            navWhitelist: "📜 Whitelist",
+            navDetails: "👑 VD Corp",
+            portalAuthLabel: "🔐 Sign In / Register",
+            heroBtn1: "✨ Create Citizen Account",
+            heroBtn2: "⚒️ Custom Weapons & Recipes",
+            heroBtn3: "📜 Apply Whitelist Pass",
+            footerText: "© 2026 IGNIS SMP — Crafted by VD CORPORATION",
             serverIp: "ignis-smp.mcsh.gg", contactEmail: "darjivraj3414@gmail.com", discordLink: "",
-            heroBadge: "✦ REALM OF MOLTEN LEGENDS • SEASON I ✦",
-            announcement: "🔥 SEASON 1 GATES ARE OPEN — CREATE YOUR CITIZEN ACCOUNT & EXPLORE CUSTOM CRAFTING RECIPES",
+            heroBadge: "✦ JAVA EDITION REALM • SEASON I ✦",
+            announcement: "🔥 SEASON 1 GATES ARE OPEN — JAVA EDITION SMP • CREATE YOUR CITIZEN ACCOUNT",
             heroDesc: "Forge unbreakable alliances across obsidian fortresses, discover secret crafting coordinates, wield custom relic weapons, and conquer legendary realm bosses.",
             vdBio: "The creative studio and realm architects behind IGNIS SMP.",
-            territoriesHeading: "THREE TERRITORIES OF IGNIS", armoryHeading: "IGNIS CUSTOM ARMORY",
+            territoriesSubHeading: "Discover The World",
+            territoriesHeading: "THREE TERRITORIES OF IGNIS",
+            armoryHeading: "IGNIS CUSTOM ARMORY",
             armorySubtext: "Inspect active weapons, special abilities, secret crafting coordinates, and exact 3×3 crafting table recipes.",
-            bossesHeading: "MYTHIC BOSSES & EVENTS", bossesSubtext: "Defeat ancient guardians across IGNIS SMP to collect rare forging materials required for custom recipes.",
-            whitelistHeading: "WHITELIST PASS", whitelistSubtext: "Submit your gamer credentials below. Sign in with your Citizen Account anytime to check status.",
-            faqHeading: "FREQUENTLY ASKED QUESTIONS", stepsSubHeading: "Citizen Onboarding", stepsHeading: "HOW TO ENTER THE REALM",
+            bossesHeading: "MYTHIC BOSSES & EVENTS",
+            bossesSubtext: "Defeat ancient guardians across IGNIS SMP to collect rare forging materials required for custom recipes.",
+            whitelistHeading: "WHITELIST PASS",
+            whitelistSubtext: "Submit your Java gamer credentials below. Sign in with your Citizen Account anytime to check status.",
+            faqSubHeading: "Citizen Guide",
+            faqHeading: "FREQUENTLY ASKED QUESTIONS",
+            stepsSubHeading: "Citizen Onboarding",
+            stepsHeading: "HOW TO ENTER THE REALM",
             steps: [
-                { title: "Create Citizen Account", desc: "Register with a genuine email ID, Minecraft IGN, and secure password." },
+                { title: "Create Citizen Account", desc: "Register with a genuine email ID, Java Minecraft IGN, and secure password." },
                 { title: "Apply For Whitelist Pass", desc: "Submit your playstyle and story in the Whitelist Gate tab for VD Corp approval." },
                 { title: "Study Custom Crafting Recipes", desc: "Check exact 3×3 crafting recipes and secret map coords in the Armory tab." },
-                { title: "Join Realm & Forge Your Legend", desc: "Copy the Realm IP and enter Season 1." }
+                { title: "Join Java Realm & Forge Your Legend", desc: "Copy the Realm IP and enter Season 1 on Minecraft Java." }
             ],
             rulesSubHeading: "Realm Constitution", rulesHeading: "SACRED LAWS OF IGNIS",
             rules: [
@@ -707,10 +748,10 @@
                 { title: "Ashen Crucible", tag: "Tournament", desc: "Grand colosseum hosted by VD Corporation where champions duel for mythic weapons and realm glory." }
             ],
             faqs: [
-                { q: "Can Cracked / TLauncher players join?", a: "Yes! Select Cracked / TLauncher when creating your Citizen Account and applying for Whitelist." },
+                { q: "Can Cracked / TLauncher Java players join?", a: "Yes! Select Cracked / TLauncher when creating your Citizen Account and applying for Whitelist." },
+                { q: "Is Bedrock / Pocket Edition supported?", a: "No, IGNIS SMP is strictly a Minecraft Java Edition server for the best custom weapons and PvP experience." },
                 { q: "How do I craft Custom Armory weapons?", a: "Open Armory & Recipes to view the exact 3×3 crafting table pattern and secret map coordinates for each weapon." },
-                { q: "How does email verification work?", a: "Our system performs an instant live mail-server DNS check—no waiting for OTP codes." },
-                { q: "When does the official Discord open?", a: "Our Discord community hub launches within 1–2 days—the invite link will appear right above once live." }
+                { q: "How does email verification work?", a: "Our system performs an instant live mail-server DNS check—no waiting for OTP codes." }
             ]
         };
 
@@ -756,6 +797,33 @@
         }
 
         let currentUser = null, selectedMcItemId = MC_ITEMS[0].id, craftingGridState = Array(9).fill(null), uploadedPhotoBase64 = "", editingWeaponId = null;
+
+        try {
+            const savedSession = localStorage.getItem(SESSION_KEY);
+            if (savedSession) currentUser = JSON.parse(savedSession);
+        } catch (e) {}
+
+        function saveUserSession(user) {
+            currentUser = user;
+            try {
+                if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+                else localStorage.removeItem(SESSION_KEY);
+            } catch (e) {}
+        }
+
+        function syncAuthHeaderUI() {
+            const cfg = Object.assign({}, DEFAULT_CONFIG, readData("ignis_cfg"));
+            const dashBtn = document.getElementById("nav-dashboard");
+            const authBtn = document.getElementById("portalAuthBtn");
+            if (currentUser) {
+                dashBtn.classList.remove("hidden");
+                dashBtn.textContent = currentUser.role === "owner" ? "👑 Owner Studio" : "⚡ My Portal";
+                authBtn.textContent = currentUser.role === "owner" ? "👑 Owner Active" : "✔ " + (currentUser.ign || "Citizen");
+            } else {
+                dashBtn.classList.add("hidden");
+                authBtn.textContent = cfg.portalAuthLabel || "🔐 Sign In / Register";
+            }
+        }
 
         function showToast(msg, isError) {
             const t = document.getElementById("toast");
@@ -813,6 +881,22 @@
 
         function applySiteConfig() {
             const cfg = Object.assign({}, DEFAULT_CONFIG, readData("ignis_cfg"));
+            document.getElementById("pageTitleTag").textContent = cfg.brandTitle + " — " + cfg.brandSub.toUpperCase();
+            document.getElementById("navBrandTitle").textContent = cfg.brandTitle;
+            document.getElementById("navBrandSub").textContent = cfg.brandSub;
+            document.getElementById("heroMainTitle").textContent = cfg.brandTitle;
+            document.getElementById("heroSubTagline").textContent = "— " + cfg.brandSub.toUpperCase() + " —";
+            document.getElementById("nav-home").textContent = cfg.navHome;
+            document.getElementById("nav-features").textContent = cfg.navFeatures;
+            document.getElementById("nav-bosses").textContent = cfg.navBosses;
+            document.getElementById("nav-whitelist").textContent = cfg.navWhitelist;
+            document.getElementById("nav-details").textContent = cfg.navDetails;
+            document.getElementById("heroBtn1").textContent = cfg.heroBtn1;
+            document.getElementById("heroBtn2").textContent = cfg.heroBtn2;
+            document.getElementById("heroBtn3").textContent = cfg.heroBtn3;
+            document.getElementById("siteFooterText").textContent = cfg.footerText;
+            syncAuthHeaderUI();
+
             document.getElementById("heroBadge").textContent = cfg.heroBadge;
             document.getElementById("heroDesc").textContent = cfg.heroDesc;
             document.getElementById("displayServerIp").textContent = cfg.serverIp;
@@ -820,6 +904,7 @@
             document.getElementById("displayContactEmail").textContent = cfg.contactEmail;
             document.getElementById("announcementText").textContent = cfg.announcement;
             document.getElementById("vdCorpBio").textContent = cfg.vdBio;
+            document.getElementById("territoriesSubHeading").textContent = cfg.territoriesSubHeading;
             document.getElementById("territoriesHeading").textContent = cfg.territoriesHeading;
             document.getElementById("stepsSubHeading").textContent = cfg.stepsSubHeading;
             document.getElementById("stepsHeading").textContent = cfg.stepsHeading;
@@ -831,6 +916,7 @@
             document.getElementById("bossesSubtext").textContent = cfg.bossesSubtext;
             document.getElementById("whitelistHeading").textContent = cfg.whitelistHeading;
             document.getElementById("whitelistSubtext").textContent = cfg.whitelistSubtext;
+            document.getElementById("faqSubHeading").textContent = cfg.faqSubHeading;
             document.getElementById("faqHeading").textContent = cfg.faqHeading;
 
             const discordBox = document.getElementById("discordDisplayBox");
@@ -851,19 +937,37 @@
             document.getElementById("editContactEmail").value = cfg.contactEmail;
             document.getElementById("editDiscordLink").value = cfg.discordLink || "";
             document.getElementById("editHeroBadge").value = cfg.heroBadge;
+            document.getElementById("editBrandTitle").value = cfg.brandTitle;
+            document.getElementById("editBrandSub").value = cfg.brandSub;
             document.getElementById("editAnnouncement").value = cfg.announcement;
             document.getElementById("editHeroDesc").value = cfg.heroDesc;
             document.getElementById("editVdBio").value = cfg.vdBio;
+            document.getElementById("editNavHome").value = cfg.navHome;
+            document.getElementById("editNavFeatures").value = cfg.navFeatures;
+            document.getElementById("editNavBosses").value = cfg.navBosses;
+            document.getElementById("editNavWhitelist").value = cfg.navWhitelist;
+            document.getElementById("editNavDetails").value = cfg.navDetails;
+            document.getElementById("editPortalAuthLabel").value = cfg.portalAuthLabel;
+            document.getElementById("editHeroBtn1").value = cfg.heroBtn1;
+            document.getElementById("editHeroBtn2").value = cfg.heroBtn2;
+            document.getElementById("editHeroBtn3").value = cfg.heroBtn3;
+            document.getElementById("editFooterText").value = cfg.footerText;
             document.getElementById("editStepsSubHeading").value = cfg.stepsSubHeading;
             document.getElementById("editStepsHeading").value = cfg.stepsHeading;
             document.getElementById("editStepsText").value = (cfg.steps || []).map(s => s.title + " | " + s.desc).join("\n");
             document.getElementById("editRulesSubHeading").value = cfg.rulesSubHeading;
             document.getElementById("editRulesHeading").value = cfg.rulesHeading;
             document.getElementById("editRulesText").value = (cfg.rules || []).join("\n");
+            document.getElementById("editTerritoriesSubHeading").value = cfg.territoriesSubHeading;
             document.getElementById("editTerritoriesHeading").value = cfg.territoriesHeading;
             document.getElementById("editArmoryHeading").value = cfg.armoryHeading;
+            document.getElementById("editArmorySubtext").value = cfg.armorySubtext;
             document.getElementById("editBossesHeading").value = cfg.bossesHeading;
+            document.getElementById("editBossesSubtext").value = cfg.bossesSubtext;
             document.getElementById("editWhitelistHeading").value = cfg.whitelistHeading;
+            document.getElementById("editWhitelistSubtext").value = cfg.whitelistSubtext;
+            document.getElementById("editFaqSubHeading").value = cfg.faqSubHeading;
+            document.getElementById("editFaqHeading").value = cfg.faqHeading;
             document.getElementById("editTerritoriesText").value = (cfg.territories || []).map(t => t.title + " | " + t.tag + " | " + t.desc).join("\n");
             document.getElementById("editFaqText").value = (cfg.faqs || []).map(f => f.q + " | " + f.a).join("\n");
         }
@@ -922,7 +1026,12 @@
             else if (action === "switch-auth-signup") setAuthMode("signup");
             else if (action === "copy-ip") copyTextSafe(readData("ignis_cfg").serverIp, "Copied Realm IP!");
             else if (action === "copy-email") copyTextSafe(readData("ignis_cfg").contactEmail, "Copied Email!");
-            else if (action === "logout") { currentUser = null; document.getElementById("nav-dashboard").classList.add("hidden"); document.getElementById("portalAuthBtn").textContent = "🔐 Sign In / Register"; switchTab("home"); showToast("Signed out from portal."); }
+            else if (action === "logout") {
+                saveUserSession(null);
+                syncAuthHeaderUI();
+                switchTab("home");
+                showToast("Signed out from portal.");
+            }
             else if (action === "pick-mc-item") { selectedMcItemId = actionEl.getAttribute("data-item"); renderCraftingBuilder(); }
             else if (action === "toggle-craft-slot") { const idx = Number(actionEl.getAttribute("data-slot")); craftingGridState[idx] = (craftingGridState[idx] === selectedMcItemId) ? null : selectedMcItemId; renderCraftingBuilder(); }
             else if (action === "clear-crafting") { craftingGridState = Array(9).fill(null); renderCraftingBuilder(); }
@@ -986,9 +1095,10 @@
             if (!check.ok) { showToast("❌ " + check.reason, true); return; }
             const newCitizen = { id: Date.now(), name: document.getElementById("regName").value.trim(), ign: document.getElementById("regIgn").value.trim(), type: document.getElementById("regType").value, discord: document.getElementById("regDiscord").value.trim(), email, pass, verified: true };
             citizens.unshift(newCitizen); await writeData("ignis_citizens", citizens);
-            currentUser = Object.assign({}, newCitizen, { role: "customer" }); e.target.reset(); closeAuthModal();
-            const dashBtn = document.getElementById("nav-dashboard"); dashBtn.classList.remove("hidden"); dashBtn.textContent = "⚡ My Portal";
-            document.getElementById("portalAuthBtn").textContent = "✔ " + newCitizen.ign; switchTab("dashboard");
+            saveUserSession(Object.assign({}, newCitizen, { role: "customer" }));
+            e.target.reset(); closeAuthModal();
+            syncAuthHeaderUI();
+            switchTab("dashboard");
             showToast("🎉 Account Verified! Welcome, " + newCitizen.ign + "!");
         });
 
@@ -997,7 +1107,8 @@
             const btn = document.getElementById("loginSubmitBtn"), email = document.getElementById("loginEmail").value.trim().toLowerCase(), pass = document.getElementById("loginPass").value.trim();
             if (email === OWNER_EMAIL.toLowerCase()) {
                 if (pass !== OWNER_PASS) { showToast("❌ Incorrect Owner Password!", true); return; }
-                currentUser = { email: OWNER_EMAIL, name: "VD Corp Owner", role: "owner" }; showToast("👑 Welcome Owner! VD Corp Studio unlocked.");
+                saveUserSession({ email: OWNER_EMAIL, name: "VD Corp Owner", role: "owner" });
+                showToast("👑 Welcome Owner! VD Corp Studio unlocked.");
             } else {
                 btn.disabled = true; btn.textContent = "⏳ Checking Cloud Account...";
                 if (isCloudActive && db) { try { const snap = await getDoc(doc(db, "ignis_smp_store", "ignis_citizens")); if (snap.exists() && snap.data().payload) state.ignis_citizens = JSON.parse(snap.data().payload); } catch (err) {} }
@@ -1005,11 +1116,12 @@
                 const found = readData("ignis_citizens").find(c => c.email === email);
                 if (!found) { showToast("🚫 No Citizen Account found! Create an account first.", true); setAuthMode("signup"); document.getElementById("regEmail").value = email; return; }
                 if (found.pass !== pass) { showToast("❌ Incorrect Password!", true); return; }
-                currentUser = Object.assign({}, found, { role: "customer" }); showToast("🔥 Signed in as Citizen (" + found.ign + ")");
+                saveUserSession(Object.assign({}, found, { role: "customer" }));
+                showToast("🔥 Signed in as Citizen (" + found.ign + ")");
             }
             e.target.reset(); closeAuthModal();
-            const dashBtn = document.getElementById("nav-dashboard"); dashBtn.classList.remove("hidden"); dashBtn.textContent = currentUser.role === "owner" ? "👑 Owner Studio" : "⚡ My Portal";
-            document.getElementById("portalAuthBtn").textContent = currentUser.role === "owner" ? "👑 Owner Active" : "✔ " + currentUser.ign; switchTab("dashboard");
+            syncAuthHeaderUI();
+            switchTab("dashboard");
         });
 
         document.getElementById("whitelistForm").addEventListener("submit", async e => {
@@ -1040,13 +1152,43 @@
             const terrArr = document.getElementById("editTerritoriesText").value.split("\n").map(l => { const p = l.split("|"); return p.length >= 3 ? { title: p[0].trim(), tag: p[1].trim(), desc: p.slice(2).join("|").trim() } : null; }).filter(Boolean);
             const faqArr = document.getElementById("editFaqText").value.split("\n").map(l => { const p = l.split("|"); return p.length >= 2 ? { q: p[0].trim(), a: p.slice(1).join("|").trim() } : null; }).filter(Boolean);
             await writeData("ignis_cfg", {
-                serverIp: document.getElementById("editServerIp").value.trim(), contactEmail: document.getElementById("editContactEmail").value.trim(), discordLink: document.getElementById("editDiscordLink").value.trim(),
-                heroBadge: document.getElementById("editHeroBadge").value.trim(), announcement: document.getElementById("editAnnouncement").value.trim(), heroDesc: document.getElementById("editHeroDesc").value.trim(), vdBio: document.getElementById("editVdBio").value.trim(),
-                stepsSubHeading: document.getElementById("editStepsSubHeading").value.trim(), stepsHeading: document.getElementById("editStepsHeading").value.trim(), steps: stepsArr.length ? stepsArr : DEFAULT_CONFIG.steps,
-                rulesSubHeading: document.getElementById("editRulesSubHeading").value.trim(), rulesHeading: document.getElementById("editRulesHeading").value.trim(), rules: rulesArr.length ? rulesArr : DEFAULT_CONFIG.rules,
-                territoriesHeading: document.getElementById("editTerritoriesHeading").value.trim(), armoryHeading: document.getElementById("editArmoryHeading").value.trim(), armorySubtext: DEFAULT_CONFIG.armorySubtext,
-                bossesHeading: document.getElementById("editBossesHeading").value.trim(), bossesSubtext: DEFAULT_CONFIG.bossesSubtext, whitelistHeading: document.getElementById("editWhitelistHeading").value.trim(), whitelistSubtext: DEFAULT_CONFIG.whitelistSubtext, faqHeading: DEFAULT_CONFIG.faqHeading,
-                territories: terrArr.length ? terrArr : DEFAULT_CONFIG.territories, faqs: faqArr.length ? faqArr : DEFAULT_CONFIG.faqs
+                brandTitle: document.getElementById("editBrandTitle").value.trim(),
+                brandSub: document.getElementById("editBrandSub").value.trim(),
+                navHome: document.getElementById("editNavHome").value.trim(),
+                navFeatures: document.getElementById("editNavFeatures").value.trim(),
+                navBosses: document.getElementById("editNavBosses").value.trim(),
+                navWhitelist: document.getElementById("editNavWhitelist").value.trim(),
+                navDetails: document.getElementById("editNavDetails").value.trim(),
+                portalAuthLabel: document.getElementById("editPortalAuthLabel").value.trim(),
+                heroBtn1: document.getElementById("editHeroBtn1").value.trim(),
+                heroBtn2: document.getElementById("editHeroBtn2").value.trim(),
+                heroBtn3: document.getElementById("editHeroBtn3").value.trim(),
+                footerText: document.getElementById("editFooterText").value.trim(),
+                serverIp: document.getElementById("editServerIp").value.trim(),
+                contactEmail: document.getElementById("editContactEmail").value.trim(),
+                discordLink: document.getElementById("editDiscordLink").value.trim(),
+                heroBadge: document.getElementById("editHeroBadge").value.trim(),
+                announcement: document.getElementById("editAnnouncement").value.trim(),
+                heroDesc: document.getElementById("editHeroDesc").value.trim(),
+                vdBio: document.getElementById("editVdBio").value.trim(),
+                stepsSubHeading: document.getElementById("editStepsSubHeading").value.trim(),
+                stepsHeading: document.getElementById("editStepsHeading").value.trim(),
+                steps: stepsArr.length ? stepsArr : DEFAULT_CONFIG.steps,
+                rulesSubHeading: document.getElementById("editRulesSubHeading").value.trim(),
+                rulesHeading: document.getElementById("editRulesHeading").value.trim(),
+                rules: rulesArr.length ? rulesArr : DEFAULT_CONFIG.rules,
+                territoriesSubHeading: document.getElementById("editTerritoriesSubHeading").value.trim(),
+                territoriesHeading: document.getElementById("editTerritoriesHeading").value.trim(),
+                armoryHeading: document.getElementById("editArmoryHeading").value.trim(),
+                armorySubtext: document.getElementById("editArmorySubtext").value.trim(),
+                bossesHeading: document.getElementById("editBossesHeading").value.trim(),
+                bossesSubtext: document.getElementById("editBossesSubtext").value.trim(),
+                whitelistHeading: document.getElementById("editWhitelistHeading").value.trim(),
+                whitelistSubtext: document.getElementById("editWhitelistSubtext").value.trim(),
+                faqSubHeading: document.getElementById("editFaqSubHeading").value.trim(),
+                faqHeading: document.getElementById("editFaqHeading").value.trim(),
+                territories: terrArr.length ? terrArr : DEFAULT_CONFIG.territories,
+                faqs: faqArr.length ? faqArr : DEFAULT_CONFIG.faqs
             });
             applySiteConfig(); showToast("💾 All website updates saved live to cloud!");
         });
@@ -1102,7 +1244,12 @@
             }
         }
 
-        applySiteConfig(); renderWeapons(); renderBosses(); renderCraftingBuilder();
+        syncAuthHeaderUI();
+        applySiteConfig();
+        renderWeapons();
+        renderBosses();
+        renderCraftingBuilder();
+        if (currentUser) switchTab("dashboard");
     </script>
 </body>
 </html>
